@@ -11,6 +11,7 @@
   (list (rx bol ".dockerignore" eol)
         (rx bol ".gitignore" eol)
         (rx bol "Cargo.lock" eol)
+        (rx bol "flake.lock" eol)
         (rx bol "go.sum" eol)
         (rx bol "AGENTS.md" eol)
         (rx bol "CLAUDE.md" eol))
