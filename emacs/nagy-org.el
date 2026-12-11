@@ -271,8 +271,8 @@
 ;; NIX-EMACS-PACKAGE: org-tidy
 (use-package org-tidy
   :defer t)
-  ;; :custom
-  ;; (org-tidy-properties-style 'invisible))
+;; :custom
+;; (org-tidy-properties-style 'invisible))
 
 ;; NIX-EMACS-PACKAGE: org-modern
 (use-package org-modern
@@ -297,6 +297,7 @@
 ;; NIX-EMACS-PACKAGE: pretty-tables
 (use-package pretty-tables
   :defer t
+  :commands (pretty-tables-define-mode)
   :custom
   ;; Maximum table width.  Nil means `fill-column'.
   (pretty-tables-width nil)
@@ -305,11 +306,13 @@
 
 (use-package pretty-tables-for-org
   :defer t
+  :commands (pretty-tables-for-org-mode)
   :hook
   (org-mode-hook . pretty-tables-for-org-mode))
 
 (use-package pretty-tables-for-markdown
   :defer t
+  :commands (pretty-tables-for-markdown-mode)
   :hook
   (markdown-ts-mode-hook . pretty-tables-for-markdown-mode))
 

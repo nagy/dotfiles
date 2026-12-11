@@ -14,7 +14,8 @@
         (rx bol "flake.lock" eol)
         (rx bol "go.sum" eol)
         (rx bol "AGENTS.md" eol)
-        (rx bol "CLAUDE.md" eol))
+        (rx bol "CLAUDE.md" eol)
+        (rx bol "LICENSE" eol))
   "Regexps matching files whose section starts collapsed in commit buffers.
 Each regexp matches against the file base name.")
 

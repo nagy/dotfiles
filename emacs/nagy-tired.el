@@ -12,7 +12,8 @@
   (tired-find-file-mode 1)
   :custom
   (tired-expand-all-if-fits nil)
-  (tired-directory-size t)
+  (tired-directory-size nil) ;; still causes lags
+  (tired-directory-size-walk nil) ;; still causes lags
   ;; A regexp matches the target text of a symbolic link.  The mode line
   ;; calls `tired-shorten-path' with the same rules.  The narrower
   ;; prefixes come before the wider ones.
@@ -132,7 +133,7 @@
            "H-U" #'tired-redo)
   :bind
   ("s-," . tired-project)
-  ("s-j" . dired-jump)
+  ("s-j" . tired-jump)
   (:map tired-mode-map
         ("H-L" . magit-log-all-branches))
   (:map tired-name-edit-mode-map
