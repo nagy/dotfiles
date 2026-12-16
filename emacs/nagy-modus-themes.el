@@ -37,24 +37,10 @@
 (use-package modus-themes
   :demand t
   :preface
-  (defun nagy-modus-theme-overrides ()
+  (defun nagy-modus-themes--set-environment ()
+    "Set environment variables for the active Modus theme."
     (interactive)
-    (setenv "GTK_THEME" (if (dayp) "" "Adwaita:dark"))
-    ;; (set-face-attribute 'tab-bar-tab nil :inherit 'unspecified) ;; remove 'bold
-    (with-eval-after-load 'org
-      (set-face-attribute 'org-block nil :background 'unspecified)
-      (set-face-attribute 'org-block-begin-line nil :background 'unspecified)
-      (set-face-attribute 'org-block-end-line nil :background 'unspecified))
-
-    (with-eval-after-load 'treesit-fold
-      (set-face-attribute 'treesit-fold-replacement-face nil :box 'unspecified)
-      (set-face-attribute 'treesit-fold-replacement-mouse-face nil :box 'unspecified))
-
-    (with-eval-after-load 'parinfer-rust-mode
-      (set-face-attribute 'parinfer-rust-dim-parens nil :foreground 'unspecified :inherit '(parenthesis)))
-
-    (set-face-attribute 'tab-bar-tab-inactive nil :box nil :background (face-attribute 'tab-bar :background nil t))
-    (set-face-attribute 'window-divider nil :foreground (if (dayp) "black" "gray20")))
+    (setenv "GTK_THEME" (if (dayp) "" "Adwaita:dark")))
 
   (defun ala-fix-theme ()
     "Reload the alacritty theme.
@@ -66,11 +52,19 @@ so a hard error aborts EXWM start-up."
                 ((executable-find cmd)))
       (unless (zerop (call-process cmd))
         (message "ala-fix-theme: %s failed" cmd))))
-  (defun nagy-modus-themes--custom-faces ()
+  (defun nagy-modus-themes--register-custom-faces ()
     (interactive)
     (modus-themes-with-colors
-      (custom-set-faces
+      (custom-theme-set-faces
+       (modus-themes-get-current-theme)
        ;; `(default ((,c :height 100)))
+       `(org-block ((,c :background unspecified)))
+       `(org-block-begin-line ((,c :background unspecified)))
+       `(org-block-end-line ((,c :background unspecified)))
+       `(treesit-fold-replacement-face ((,c :box unspecified)))
+       `(treesit-fold-replacement-mouse-face ((,c :box unspecified)))
+       `(parinfer-rust-dim-parens ((,c :foreground unspecified :inherit (parenthesis))))
+       `(window-divider ((,c :foreground ,(if (dayp) "black" "gray20"))))
        `(dired-header ((,c :height unspecified :foundry unspecified)))
        `(magit-section-heading ((,c :inherit modus-themes-heading-3)))
        `(fixed-pitch ((,c :height unspecified)))
@@ -92,43 +86,54 @@ so a hard error aborts EXWM start-up."
        ;; High contrast
        `(mode-line ((,c :box (:line-width 2))))
        `(mode-line-inactive ((,c :foreground ,fg-main :box (:line-width 2 :color ,bg-main) :background ,bg-main)))
+       ;; (set-face-attribute 'tab-bar-tab nil :inherit 'unspecified) ;; remove 'bold
        `(tab-bar-tab          ((,c :box (:line-width 2 :color ,fg-main))))
        `(tab-bar-tab-inactive ((,c :box (:line-width 2 :color ,bg-main) :background ,bg-main))) ;; use same-color box to fix "jumping"
        `(tab-bar ((,c :box nil :background ,bg-main)))
        `(tab-line ((,c :box nil :background ,bg-main))))))
 
-  (defun nagy-modus-themes--init-derived-faces ()
-    "Set colors on `nagy-*' faces from the current modus theme palette."
-    ;; Background-tinted faces
-    (let ((bg-faces '((nagy-nuanced-green  . bg-green-nuanced)
-                      (nagy-nuanced-red    . bg-red-nuanced)
-                      (nagy-nuanced-cyan   . bg-cyan-nuanced)
-                      (nagy-intense-blue   . bg-blue-intense)
-                      (nagy-intense-cyan   . bg-cyan-intense)
-                      (nagy-intense-green  . bg-green-intense)
-                      (nagy-intense-red    . bg-red-intense)
-                      (nagy-intense-magenta . bg-magenta-intense)
-                      (nagy-intense-yellow . bg-yellow-intense)
-                      (nagy-subtle-blue    . bg-blue-subtle)
-                      (nagy-subtle-cyan    . bg-cyan-subtle)
-                      (nagy-subtle-red     . bg-red-subtle)
-                      (nagy-subtle-yellow  . bg-yellow-subtle)
-                      (nagy-subtle-green   . bg-green-subtle))))
-      (pcase-dolist (`(,face . ,bg-color) bg-faces)
-        (set-face-attribute face nil
-                            :foreground (modus-themes-get-color-value 'fg-main)
-                            :background (modus-themes-get-color-value bg-color))))
-    ;; Foreground-only faces
-    (let ((fg-faces '((nagy-fg-red-intense    . red-intense)
-                      (nagy-fg-red-faint      . red-faint)
-                      (nagy-fg-yellow-intense . yellow-intense)
-                      (nagy-fg-yellow-faint   . yellow-faint)
-                      (nagy-fg-green-intense  . green-intense)
-                      (nagy-fg-green-faint    . green-faint))))
-      (pcase-dolist (`(,face . ,fg-color) fg-faces)
-        (set-face-attribute face nil
-                            :foreground (modus-themes-get-color-value fg-color)
-                            :background (modus-themes-get-color-value 'bg-main)))))
+  (defun nagy-modus-themes--register-derived-faces ()
+    "Register colors on `nagy-*' faces in the active Modus theme."
+    (when-let* ((theme (modus-themes-get-current-theme)))
+      (let ((bg-faces '((nagy-nuanced-green  . bg-green-nuanced)
+                        (nagy-nuanced-red    . bg-red-nuanced)
+                        (nagy-nuanced-cyan   . bg-cyan-nuanced)
+                        (nagy-intense-blue   . bg-blue-intense)
+                        (nagy-intense-cyan   . bg-cyan-intense)
+                        (nagy-intense-green  . bg-green-intense)
+                        (nagy-intense-red    . bg-red-intense)
+                        (nagy-intense-magenta . bg-magenta-intense)
+                        (nagy-intense-yellow . bg-yellow-intense)
+                        (nagy-subtle-blue    . bg-blue-subtle)
+                        (nagy-subtle-cyan    . bg-cyan-subtle)
+                        (nagy-subtle-red     . bg-red-subtle)
+                        (nagy-subtle-yellow  . bg-yellow-subtle)
+                        (nagy-subtle-green   . bg-green-subtle)))
+            (fg-faces '((nagy-fg-red-intense    . red-intense)
+                        (nagy-fg-red-faint      . red-faint)
+                        (nagy-fg-yellow-intense . yellow-intense)
+                        (nagy-fg-yellow-faint   . yellow-faint)
+                        (nagy-fg-green-intense  . green-intense)
+                        (nagy-fg-green-faint    . green-faint)))
+            (specs nil))
+        ;; Background-tinted faces
+        (pcase-dolist (`(,face . ,bg-color) bg-faces)
+          (push `(,face ((t :foreground ,(modus-themes-get-color-value 'fg-main)
+                            :background ,(modus-themes-get-color-value bg-color))))
+                specs))
+        ;; Foreground-only faces
+        (pcase-dolist (`(,face . ,fg-color) fg-faces)
+          (push `(,face ((t :foreground ,(modus-themes-get-color-value fg-color)
+                            :background ,(modus-themes-get-color-value 'bg-main))))
+                specs))
+        (apply #'custom-theme-set-faces theme (nreverse specs)))))
+
+  (defun nagy-modus-themes--on-theme-disable (theme)
+    "Restore environment after a Modus theme is disabled."
+    (when (and (plist-get (get theme 'theme-properties) :modus-core-palette)
+               (not (modus-themes-get-current-theme)))
+      (setenv "GTK_THEME" (if (dayp) "" "Adwaita:dark"))
+      (ala-fix-theme)))
   :bind
   ("H-<f2>" . modus-themes-toggle)
   :custom
@@ -149,15 +154,18 @@ so a hard error aborts EXWM start-up."
                                            (fg-region unspecified)))
 
   :hook
-  (modus-themes-after-load-theme-hook . nagy-modus-theme-overrides)
+  (modus-themes-after-load-theme-hook . nagy-modus-themes--set-environment)
   (modus-themes-after-load-theme-hook . ala-fix-theme)
-  (modus-themes-after-load-theme-hook . nagy-modus-themes--custom-faces)
-  (modus-themes-after-load-theme-hook . nagy-modus-themes--init-derived-faces)
+  (modus-themes-after-load-theme-hook . nagy-modus-themes--register-custom-faces)
+  (modus-themes-after-load-theme-hook . nagy-modus-themes--register-derived-faces)
   :config
-  ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy-modus-theme-overrides)
+  ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy-modus-themes--set-environment)
   ;; (add-hook 'modus-themes-after-load-theme-hook #'ala-fix-theme)
-  ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy-modus-themes--init-derived-faces)
-  (modus-themes-load-theme 'modus-vivendi))
+  ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy-modus-themes--register-derived-faces)
+  (when (boundp 'disable-theme-functions)
+    (add-hook 'disable-theme-functions #'nagy-modus-themes--on-theme-disable)))
+
+(modus-themes-load-theme 'modus-vivendi)
 
 ;; NIX-EMACS-PACKAGE: paren-face
 (use-package paren-face
@@ -168,7 +176,10 @@ so a hard error aborts EXWM start-up."
   :preface
   (defun nagy--fix-paren-face ()
     (interactive)
-    (set-face-attribute 'parenthesis nil :foreground (if (dayp) "#ccc" "#333")))
+    (when-let* ((theme (modus-themes-get-current-theme)))
+      (custom-theme-set-faces
+       theme
+       `(parenthesis ((t :foreground ,(if (dayp) "#ccc" "#333")))))))
   :config
   (global-paren-face-mode 1)
   (nagy--fix-paren-face)
