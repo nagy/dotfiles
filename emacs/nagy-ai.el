@@ -94,19 +94,20 @@
 (defun nagy-ai-deepseek-balance ()
   "Fetch DeepSeek account total balance via GET /user/balance.
 Return the total balance value, or nil on error."
-  (let ((api-key (getenv "DEEPSEEK_API_KEY")))
-    (unless api-key
-      (error "Environment variable DEEPSEEK_API_KEY is not set"))
-    (let* ((response
-            (request-response-data
-             (request "https://api.deepseek.com/user/balance"
-               :headers `(("Authorization" . ,(format "Bearer %s" api-key)))
-               :parser (lambda () (json-parse-string (buffer-string)))
-               :sync t
-               :error (lambda (&rest args) (message "DeepSeek balance request failed: %S" args)))))
-           ;; Inline: balance result = total_balance of first balance_info entry.
-           (info (elt (gethash "balance_infos" response) 0)))
-      (gethash "total_balance" info))))
+  (let* ((api-key (or (getenv "DEEPSEEK_API_KEY")
+                      (error "Environment variable DEEPSEEK_API_KEY is not set")))
+         (response
+          (request-response-data
+           (request "https://api.deepseek.com/user/balance"
+             :headers `(("Authorization" . ,(concat "Bearer " api-key)))
+             :parser #'json-parse-buffer
+             :sync t
+             :error (lambda (&rest args)
+                      (message "DeepSeek balance request failed: %S" args))))))
+    (when-let* ((infos (and response (gethash "balance_infos" response))))
+      (unless (seq-empty-p infos)
+        ;; Inline: balance result = total_balance of first balance_info entry.
+        (gethash "total_balance" (elt infos 0))))))
 
 (declare-function project-current "project")
 (declare-function project-root "project")
@@ -131,11 +132,11 @@ Return the total balance value, or nil on error."
                      '("agent" "nix" "shell" "." "-c" "nix" "develop" "--override-input" "nixpkgs" "nixpkgs" "-c")
                    '("agent")))
          (command-args (append prefix '("pi") (and name (list "--name" name)))))
-    (apply #'start-process "terminal" nil "alacritty"
-           "--option" (format "font.size=%d" (/ (face-attribute 'default :height) 9))
-           "--title" title
-           "--working-directory" workdir
-           "--command" command-args)))
+    (with-directory workdir
+      (apply #'start-process "terminal" nil "alacritty"
+             "--option" (format "font.size=%d" (/ (face-attribute 'default :height) 9))
+             "--title" title
+             "--command" command-args))))
 (evil-global-set-key 'normal (kbd "C-,") #'start-ai-agent)
 
 ;; ;;;autoload
