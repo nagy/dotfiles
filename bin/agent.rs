@@ -16,12 +16,14 @@
 use anyhow::{bail, Context, Result};
 use serde::Deserialize;
 use std::{
-    env, fs, io,
+    env,
+    ffi::OsStr,
+    fs, io,
     path::{Path, PathBuf},
     process::{self, Command},
 };
 
-/// Deployment configuration, read from `CONFIG_PATH` at startup and then
+/// Deployment configuration, read from `AGENT_CONFIG` at startup and then
 /// extended with the `AGENT_*` environment variables.
 #[derive(Debug, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -79,9 +81,8 @@ impl AgentConfig {
 /// start with `~` (or when `home` is empty).
 fn expand_tilde(input: &str, home: &str) -> String {
     match input.strip_prefix('~') {
-        Some(_) if home.is_empty() => input.to_string(),
-        Some(rest) if rest.starts_with('/') => format!("{home}{rest}"),
-        Some(rest) if rest.is_empty() => home.to_string(),
+        Some(rest) if !home.is_empty() && rest.starts_with('/') => format!("{home}{rest}"),
+        Some(rest) if !home.is_empty() && rest.is_empty() => home.to_string(),
         // `~user` forms are not supported.
         _ => input.to_string(),
     }
@@ -92,8 +93,6 @@ fn main() -> Result<()> {
         Ok(h) if !h.is_empty() => h,
         _ => bail!("HOME is not set"),
     };
-    let pi_dir = PathBuf::from(&home).join(".pi");
-
     // Config file first, then the `AGENT_*` environment variables. A path in
     // `AGENT_CONFIG` (with `~` expanded) replaces the default and must exist.
     let (config_path, required) = match env::var("AGENT_CONFIG") {
@@ -112,13 +111,17 @@ fn main() -> Result<()> {
         if args.first().is_some_and(|a| a.starts_with("--")) {
             match args.iter().position(|a| a == "--") {
                 Some(i) => (args[..i].to_vec(), args[i + 1..].to_vec()),
-                None => (args.clone(), Vec::new()),
+                None => (args, Vec::new()),
             }
         } else {
             (Vec::new(), args)
         };
     let command: Vec<String> = if command.is_empty() {
-        vec![env::var("SHELL").unwrap_or_else(|_| "/bin/sh".to_string())]
+        let shell = env::var("SHELL")
+            .ok()
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| "/bin/sh".to_string());
+        vec![shell]
     } else {
         command
     };
@@ -126,120 +129,62 @@ fn main() -> Result<()> {
     let mut b = Command::new("bwrap");
 
     // Empty, read-only root: everything must be explicitly mounted in.
-    b.arg("--tmpfs");
-    b.arg("/");
+    b.args(["--tmpfs", "/"]);
 
     // Bind mounts.
+    b.args(["--dev", "/dev"]);
+    b.args(["--proc", "/proc"]);
+    b.args(["--ro-bind", "/run/current-system", "/run/current-system"]);
+    b.args(["--ro-bind", "/etc/ssl/", "/etc/ssl/"]);
+    b.args(["--ro-bind", "/etc/static/ssl/", "/etc/static/ssl/"]);
+    b.args(["--ro-bind", "/etc/nix/nix.conf", "/etc/nix/nix.conf"]);
     b.args([
-        "--dev",
-        "/dev",
-        "--proc",
-        "/proc",
-        "--ro-bind",
-        "/run/current-system",
-        "/run/current-system",
-        "--ro-bind",
-        "/etc/ssl/",
-        "/etc/ssl/",
-        "--ro-bind",
-        "/etc/static/ssl/",
-        "/etc/static/ssl/",
-        "--ro-bind",
-        "/etc/nix/nix.conf",
-        "/etc/nix/nix.conf",
         "--ro-bind",
         "/etc/nix/registry.json",
         "/etc/nix/registry.json",
-        "--ro-bind",
-        "/nix",
-        "/nix",
-        "--ro-bind",
-        "/bin/sh",
-        "/bin/sh",
-        "--ro-bind",
-        "/usr/bin/env",
-        "/usr/bin/env",
-        "--tmpfs",
-        "/tmp",
     ]);
+    b.args(["--ro-bind", "/nix", "/nix"]);
+    b.args(["--ro-bind", "/bin/sh", "/bin/sh"]);
+    b.args(["--ro-bind", "/usr/bin/env", "/usr/bin/env"]);
+    b.args(["--tmpfs", "/tmp"]);
 
     // Empty home skeleton on the (later remounted read-only) root tmpfs.
-    b.arg("--dir");
-    b.arg(&home);
+    b.args(["--dir", &home]);
 
     // Ephemeral, writable cache dir (hardcoded ~/.cache users).
-    b.arg("--tmpfs");
-    b.arg(PathBuf::from(&home).join(".cache"));
-
-    // Scratchpad: the only writable part of $HOME.
-    let scratchpad = PathBuf::from(&home).join("agent");
-    if !scratchpad.is_dir() {
-        bail!(
-            "agent: scratchpad not found: {} (create it first)",
-            scratchpad.display()
-        );
-    }
-    b.arg("--bind");
-    b.arg(&scratchpad);
-    b.arg(&scratchpad);
-
-    if pi_dir.is_dir() {
-        b.arg("--bind");
-        b.arg(&pi_dir);
-        b.arg(&pi_dir);
-    }
+    let cache = PathBuf::from(&home).join(".cache");
+    b.args([OsStr::new("--tmpfs"), cache.as_os_str()]);
 
     // Namespace / privilege setup.
-    b.args([
-        "--uid",
-        "0",
-        "--gid",
-        "0",
-        "--unshare-user",
-        "--unshare-pid",
-        "--unshare-uts",
-        "--unshare-ipc",
-        "--clearenv",
-    ]);
+    // b.args(["--uid", "0"]);
+    // b.args(["--gid", "0"]);
+    b.arg("--unshare-user");
+    b.arg("--unshare-pid");
+    b.arg("--unshare-uts");
+    b.arg("--unshare-ipc");
+    b.arg("--clearenv");
 
     // Environment.
-    b.args(["--setenv", "PATH"]);
-    if let Ok(v) = env::var("PATH") {
-        b.arg(&v);
-    } else {
-        b.arg("/usr/bin:/bin");
-    }
+    let path = env::var("PATH")
+        .ok()
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| "/usr/bin:/bin".to_string());
+    b.args(["--setenv", "PATH", &path]);
 
-    b.args(["--setenv", "TERM"]);
-    match env::var("TERM") {
-        Ok(v) if !v.is_empty() => {
-            b.arg(v);
-        }
-        _ => {
-            b.arg("dumb");
-        }
-    }
+    let term = match env::var("TERM") {
+        Ok(v) if !v.is_empty() => v,
+        _ => "dumb".to_string(),
+    };
+    b.args(["--setenv", "TERM", &term]);
 
-    b.args(["--setenv", "EDITOR", "nvim"]);
     b.args(["--setenv", "HOME", &home]);
     b.args(["--setenv", "TMPDIR", "/tmp"]);
-    // Cargo and Go state belong in the writable scratchpad ($HOME itself is
-    // read-only).
-    b.args([
-        "--setenv",
-        "CARGO_HOME",
-        &scratchpad.join("cargo-home").display().to_string(),
-        "--setenv",
-        "GOPATH",
-        &scratchpad.join("go").display().to_string(),
-    ]);
 
-    for var in ["XDG_RUNTIME_DIR", "NIX_PATH"] {
-        if let Ok(v) = env::var(var) {
-            if !v.is_empty() {
-                b.args(["--setenv", var, &v]);
-            }
-        }
+    if let Some(v) = env::var("XDG_RUNTIME_DIR").ok().filter(|v| !v.is_empty()) {
+        b.args(["--setenv", "XDG_RUNTIME_DIR", &v]);
+    }
+    if let Some(v) = env::var("NIX_PATH").ok().filter(|v| !v.is_empty()) {
+        b.args(["--setenv", "NIX_PATH", &v]);
     }
 
     // Copy or set additional env vars from `config.envs` (merged config file
@@ -253,10 +198,8 @@ fn main() -> Result<()> {
             if !name.is_empty() && !value.is_empty() {
                 b.args(["--setenv", name, &expand_tilde(value, &home)]);
             }
-        } else if let Ok(v) = env::var(entry) {
-            if !v.is_empty() {
-                b.args(["--setenv", entry.as_str(), &v]);
-            }
+        } else if let Some(v) = env::var(entry).ok().filter(|v| !v.is_empty()) {
+            b.args(["--setenv", entry.as_str(), &v]);
         }
     }
 
@@ -285,17 +228,14 @@ fn main() -> Result<()> {
                     var.to_uppercase()
                 );
             }
-            b.arg(flag);
-            b.arg(&src);
-            b.arg(&dest);
+            b.args([flag, &src, &dest]);
         }
     }
 
     // All static/agent binds are in place; make the root (and thus the
-    // otherwise-empty $HOME) read-only. Bind-mounted scratchpad, ~/.pi and
-    // AGENT_BINDS entries remain writable (separate mounts).
-    b.arg("--remount-ro");
-    b.arg("/");
+    // otherwise-empty $HOME) read-only. AGENT_BINDS entries remain writable
+    // (separate mounts).
+    b.args(["--remount-ro", "/"]);
 
     // Forward user-supplied bwrap options, then the inner command.
     b.args(&bwrap_args);
