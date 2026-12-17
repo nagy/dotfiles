@@ -64,7 +64,10 @@ so a hard error aborts EXWM start-up."
        `(treesit-fold-replacement-face ((,c :box unspecified)))
        `(treesit-fold-replacement-mouse-face ((,c :box unspecified)))
        `(parinfer-rust-dim-parens ((,c :foreground unspecified :inherit (parenthesis))))
-       `(window-divider ((,c :foreground ,(if (dayp) "black" "gray20"))))
+       `(window-divider ((((class color) (min-colors 256) (background light))
+                          :foreground "black")
+                         (((class color) (min-colors 256) (background dark))
+                          :foreground "gray20")))
        `(dired-header ((,c :height unspecified :foundry unspecified)))
        `(magit-section-heading ((,c :inherit modus-themes-heading-3)))
        `(fixed-pitch ((,c :height unspecified)))
@@ -81,7 +84,10 @@ so a hard error aborts EXWM start-up."
        `(jinx-misspelled ((,c :inherit nagy-subtle-yellow)))
        `(eglot-highlight-symbol-face ((,c :underline t :bold t)))
        `(eglot-diagnostic-tag-unnecessary-face ((,c :underline unspecified :inherit nagy-intense-green)))
-       `(scroll-bar ((,c :background ,bg-main :foreground ,(if (dayp) "#ccc" "#333")))) ; fg here so custom-set-faces does not reset it
+       `(scroll-bar ((((class color) (min-colors 256) (background light))
+                      :background ,bg-main :foreground "#ccc")
+                     (((class color) (min-colors 256) (background dark))
+                      :background ,bg-main :foreground "#333"))) ; fg here so custom-set-faces does not reset it
        `(margin ((,c :background ,bg-main)))
        ;; High contrast
        `(mode-line ((,c :box (:line-width 2))))
@@ -179,7 +185,8 @@ so a hard error aborts EXWM start-up."
     (when-let* ((theme (modus-themes-get-current-theme)))
       (custom-theme-set-faces
        theme
-       `(parenthesis ((t :foreground ,(if (dayp) "#ccc" "#333")))))))
+       `(parenthesis ((((background light)) :foreground "#ccc")
+                      (((background dark)) :foreground "#333"))))))
   :config
   (global-paren-face-mode 1)
   (nagy--fix-paren-face)
