@@ -222,7 +222,7 @@ aka xcompose is not properly initialized in the first frame."
                         "s-ſ"    ;; bookmark
                         "s-þ"    ;; bookmark
                         "s-»"    ;; browse-url-from-kill
-                        "H-<f2>" ;; `modus-themes-toggle'
+                        "H-<f2>" ;; `nagy-cycle-themes'
                         "s-D"
                         "s-·" ;; `dired-jump-proc'
                         "H-L" ;; `nagy-emacs-exwm-magit-log-all-branches'

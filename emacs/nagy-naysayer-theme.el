@@ -3,7 +3,7 @@
 
 ;; Optional dark theme (inspired by Jonathan Blow's compiler livestreams).
 ;; Not enabled by default — modus remains the active theme. Try it with
-;; `M-x load-theme RET naysayer' or H-<f3>.
+;; `M-x load-theme RET naysayer' or the H-<f2> theme cycle.
 ;; Face tweaks mirror the modus-themes block in nagy-modus-themes.el and are
 ;; registered on the naysayer theme itself, so `disable-theme' reverts them.
 
@@ -204,8 +204,6 @@ Other enabled themes remain enabled, so `disable-theme' falls back to them."
     (when (eq theme 'naysayer)
       (setenv "GTK_THEME" (if (dayp) "" "Adwaita:dark"))
       (ala-fix-theme)))
-  :bind
-  ("H-<f3>" . nagy-load-naysayer-theme)
   :config
   (add-hook 'enable-theme-functions #'nagy-naysayer--on-theme-change)
   (when (boundp 'disable-theme-functions)

@@ -8,6 +8,9 @@
   "Return non-nil if it is day (aka light theme)."
   (eq (frame-parameter nil 'background-mode) 'light))
 
+(defvar nagy--in-theme-cycle nil
+  "Non-nil while `nagy-cycle-themes' switches themes.")
+
 ;; Backwards compatibility for modus-themes 5 to modus-themes 4 code
 
 ;; Background-tinted faces — for use as :inherit targets
@@ -48,10 +51,30 @@ Do nothing when the switcher is absent or fails.  This runs from
 `modus-themes-after-load-theme-hook', which `exwm-init-hook' triggers,
 so a hard error aborts EXWM start-up."
     (interactive)
-    (when-let* ((cmd (if (dayp) "ala-day" "ala-night"))
-                ((executable-find cmd)))
-      (unless (zerop (call-process cmd))
-        (message "ala-fix-theme: %s failed" cmd))))
+    (unless nagy--in-theme-cycle
+      (when-let* ((cmd (if (dayp) "ala-day" "ala-night"))
+                  ((executable-find cmd)))
+        (unless (zerop (call-process cmd))
+          (message "ala-fix-theme: %s failed" cmd)))))
+  (defun nagy-cycle-themes ()
+    "Cycle through modus-operandi, modus-vivendi and naysayer."
+    (interactive)
+    (let* ((themes '(modus-operandi modus-vivendi naysayer))
+           (current (seq-find (lambda (theme)
+                                (memq theme custom-enabled-themes))
+                              themes))
+           (next (or (cadr (memq current themes))
+                     (car themes)))
+           (cmd (format "ala-%s" next))
+           (nagy--in-theme-cycle t))
+      (mapc #'disable-theme (copy-sequence custom-enabled-themes))
+      (if (eq next 'naysayer)
+          (load-theme next :no-confirm)
+        (modus-themes-load-theme next))
+      (if (executable-find cmd)
+          (unless (zerop (call-process cmd))
+            (message "nagy-cycle-themes: %s failed" cmd))
+        (message "nagy-cycle-themes: %s not found" cmd))))
   (defun nagy-modus-themes--register-custom-faces ()
     (interactive)
     (modus-themes-with-colors
@@ -141,7 +164,7 @@ so a hard error aborts EXWM start-up."
       (setenv "GTK_THEME" (if (dayp) "" "Adwaita:dark"))
       (ala-fix-theme)))
   :bind
-  ("H-<f2>" . modus-themes-toggle)
+  ("H-<f2>" . nagy-cycle-themes)
   :custom
   (modus-themes-bold-constructs t)
   (modus-themes-slanted-constructs t)   ; kursiv
