@@ -1,8 +1,9 @@
 ;;; nagy-list.el --- List utility functions -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") dash nagy-emacs)
+;; Package-Requires: ((emacs "30.1") buffer-url dash nagy-emacs)
 
 (require 'subr-x)
 (require 'nagy-emacs)
+(require 'buffer-url)
 
 (eval-when-compile
   (require 'dired))
@@ -43,13 +44,19 @@ That means, KEY can also be a cons."
             (setq alist (or (map-elt alist (pop keys)))))
           alist)))
 
-(defun nagy-list--post-command-hook ()
-  (when-let* ((it (thing-at-point 'url)))
-    (setq-local url-knowledge-pretty-printed nil)
-    (setq-local nagy-mode-line-url-knowledge
-                `((url-knowledge-url ((:eval (propertize (url-knowledge-pretty-print ,it) 'face '(:inherit (show-paren-match bold)))) " "))))
+(defvar-local nagy-list--url-at-point nil
+  "URL at point in this nagy-list buffer, or nil.")
 
-    (force-mode-line-update)))
+(defun nagy-list--url-provider ()
+  "Return the URL at point of this nagy-list buffer."
+  nagy-list--url-at-point)
+
+(defun nagy-list--post-command-hook ()
+  (let ((url (thing-at-point 'url)))
+    (unless (equal url nagy-list--url-at-point)
+      (setq nagy-list--url-at-point url)
+      (buffer-url-get t)
+      (force-mode-line-update))))
 
 
 (defun nagy-list--format-1 (value &optional prevalue)
@@ -191,6 +198,7 @@ That means, KEY can also be a cons."
   (tabulated-list-print)
   (set-buffer-modified-p nil)
   (read-only-mode 1)
+  (add-hook 'buffer-url-provider-functions #'nagy-list--url-provider -10 t)
   (add-hook 'post-command-hook #'nagy-list--post-command-hook 100 t))
 
 (keymap-global-set "H-M-L" #'nagy-list-mode)

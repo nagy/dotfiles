@@ -1,5 +1,5 @@
 ;;; nagy-emacs.el --- config emacs packages -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") anaphora ov reformatter nagy-use-package)
+;; Package-Requires: ((emacs "30.1") anaphora buffer-url ov reformatter nagy-use-package)
 
 (require 'general)
 
@@ -904,13 +904,13 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
        (nreverse ,anaphoric-pcase--result))))
 (defalias 'adolist (symbol-function 'anaphoric-dolist))
 
-(declare-function url-knowledge--get-url-force "url-knowledge")
+(declare-function buffer-url-get "buffer-url")
 (declare-function thing-at-point-url-at-point "thingatpt")
 
 ;;;###autoload
 (cl-defun read-url-from-minibuffer (&optional (prompt "URL: ")
                                               (initial-contents (or (thing-at-point-url-at-point)
-                                                                    (url-knowledge--get-url-force))))
+                                                                    (buffer-url-get))))
   "Read a URL from the minibuffer with URL-specific completion."
   (interactive)
   (let* ((url (read-from-minibuffer prompt initial-contents))

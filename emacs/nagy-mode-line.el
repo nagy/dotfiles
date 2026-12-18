@@ -1,8 +1,9 @@
 ;;; nagy-mode-line.el --- Mode line configuration -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") memoize nagy-list nerd-icons tired url-knowledge)
+;; Package-Requires: ((emacs "30.1") memoize nagy-list nerd-icons tired buffer-url)
 
 ;; NIX-EMACS-PACKAGE: memoize
 (require 'memoize)
+(require 'buffer-url)
 
 ;;; Commentary:
 
@@ -85,14 +86,14 @@ hold small enough valid JSON."
 
 (add-hook 'js-json-mode-hook #'nagy-mode-line--jsvar-init)
 
-(defvar-local nagy-mode-line-url-knowledge
-  '((:eval (when url-knowledge-url
-             (concat (propertize (url-knowledge-pretty-print url-knowledge-url)
+(defvar nagy-mode-line-buffer-url
+  '((:eval (when-let* ((url (buffer-url-get)))
+             (concat (propertize (buffer-url-pretty-print url)
                                  'face '(:inherit (show-paren-match bold)))
                      " "))))
-  "Mode line constructs showing the knowledge entry of the URL at point.")
+  "Mode line constructs showing the URL of the current buffer.")
 
-(put 'nagy-mode-line-url-knowledge 'risky-local-variable t)
+(put 'nagy-mode-line-buffer-url 'risky-local-variable t)
 
 (defun nagy-mode-line--list-item (glyph value)
   "Return one nagy-list badge made of GLYPH and the type of VALUE.
@@ -111,7 +112,7 @@ Each call allocates two propertized strings and one concatenation."
 
 (defvar nagy-mode-line-right
   '(""
-    nagy-mode-line-url-knowledge
+    nagy-mode-line-buffer-url
     (:eval (when (derived-mode-p 'nagy-list-mode)
              (concat (nagy-mode-line--list-item "Ŧ" nagy-list--data)
                      (nagy-mode-line--list-item "ŧ" (nagy-list--data-at-point)))))

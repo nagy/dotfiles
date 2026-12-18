@@ -1,5 +1,5 @@
 ;;; nagy-dired.el --- Dired config -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") dired-collapse dired-narrow dired-subtree general nagy-evil)
+;; Package-Requires: ((emacs "30.1") buffer-url dired-collapse dired-narrow dired-subtree general nagy-evil)
 
 (require 'nagy-evil)                    ; to preload dired bindings
 (eval-when-compile
@@ -196,10 +196,10 @@
   (keymap-set dired-mode-map "M-f" #'nagy-dired-find-file-literally)
   (add-hook 'dired-mode-hook #'drfl-mode))
 
-(declare-function url-knowledge--get-url "url-knowledge")
+(declare-function buffer-url-browse "buffer-url")
 (defun nagy-browse-url-of-buffer ()
   (interactive)
-  (browse-url (url-knowledge--get-url)))
+  (buffer-url-browse))
 (keymap-global-set "H-b" #'nagy-browse-url-of-buffer)
 
 (declare-function exwm-manage-get-pid "exwm-manage" (&optional id))
@@ -235,7 +235,7 @@ when the buffer gives no process ID."
   (defun nagy-dired-browse-url ()
     (interactive)
     (cl-assert (eq 'dired-mode major-mode) nil "Can only be run in `dired-mode'")
-    (browse-url (url-knowledge--get-url)))
+    (buffer-url-browse))
   (defun nagy-dired-refresh-after-shell (orig-fun &rest args)
     "Refresh Dired buffer after running a shell command."
     (apply orig-fun args)

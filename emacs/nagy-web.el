@@ -1,7 +1,8 @@
 ;;; nagy-web.el --- Web development -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") general reformatter nagy-use-package)
+;; Package-Requires: ((emacs "30.1") buffer-url general reformatter nagy-use-package)
 
 (require 'general)
+(require 'buffer-url)
 
 ;; (use-package eglot
 ;;   :config
@@ -182,9 +183,16 @@
 (use-package cid-mode
   :defer t
   :preface
+  (defvar-local nagy-cid-mode-url nil)
+  (defun nagy-cid-mode-buffer-url ()
+    "Return the URL of this CID buffer, or nil."
+    nagy-cid-mode-url)
   (defun nagy-cid-mode-set-url ()
     (when cid--info
-      (setq-local url-knowledge-url (concat "https://cid.ipfs.tech/#" (cid-info-cid-string cid--info)))))
+      (setq-local nagy-cid-mode-url
+                  (concat "https://cid.ipfs.tech/#" (cid-info-cid-string cid--info)))
+      (add-hook 'buffer-url-provider-functions #'nagy-cid-mode-buffer-url -10 t)
+      (buffer-url-get t)))
   (defun nagy-cid-mode-cd ()
     (let ((path (concat "/tmp/ipfs/" (cid-info-cid-string cid--info))))
       (when (file-directory-p path)

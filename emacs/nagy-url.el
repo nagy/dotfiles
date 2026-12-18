@@ -1,26 +1,18 @@
 ;;; nagy-url.el --- url info mode -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") url-knowledge nagy-use-package)
+;; Package-Requires: ((emacs "30.1") buffer-url nagy-use-package)
 
 (require 'general)
 
-(declare-function url-knowledge--get-url-force "url-knowledge")
+(declare-function buffer-url-get "buffer-url")
 
 (defface nagy-url-face
   '((t :inherit (ffap bold dired-header)))
   "my face doc"
   :group 'emacs)
 
-(use-package url-knowledge
-  :commands (url-knowledge--get-url)
-  :preface
-  (defun nagy-url-browse-firefox ()
-    (interactive)
-    (browse-url-firefox (url-knowledge--get-url)))
-  :general
-  (:states 'normal
-           "⨏" #'url-knowledge-browse-url
-           "⨎" #'nagy-url-browse-firefox
-           "»" #'url-knowledge-kill-url))
+(defun nagy-url-browse-firefox ()
+  (interactive)
+  (browse-url-firefox (buffer-url-get)))
 
 ;; NIX-EMACS-PACKAGE: buffer-url
 (use-package buffer-url
@@ -30,7 +22,12 @@
    '(("github.com" . "𝑮𝑯")
      ("gitlab.com" . "𝑮𝑳")
      ("youtube.com" . "𝒀𝑻")
-     ("huggingface.co" . "𝑯𝑭"))))
+     ("huggingface.co" . "𝑯𝑭")))
+  :general
+  (:states 'normal
+           "⨏" #'buffer-url-browse
+           "⨎" #'nagy-url-browse-firefox
+           "»" #'buffer-url-copy))
 
 
 ;;; Buffer URL and file lists
@@ -44,7 +41,7 @@
 
 ;; (defun list-urls ()
 ;;   "Show one URL for each line of the current buffer.
-;; The URL comes from `url-knowledge--get-url-force'.  The help text
+;; The URL comes from `buffer-url-get'.  The help text
 ;; of each entry gives the line number in the source buffer."
 ;;   (interactive)
 ;;   (let* ((source (buffer-name))
@@ -54,7 +51,7 @@
 ;;             (let (result)
 ;;               (while (not (eobp))
 ;;                 (when-let* ((url (ignore-errors
-;;                                  (url-knowledge--get-url-force))))
+;;                                  (buffer-url-get t))))
 ;;                   (push (cons url (line-number-at-pos)) result))
 ;;                 (forward-line 1))
 ;;               (nreverse result)))))
