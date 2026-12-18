@@ -5,7 +5,7 @@
 
 let
   # updated 2026-12-18.
-  nurPkgs = builtins.getFlake "github:nagy/nur-packages/f4a69d71cde35cead484675ed0a814b1c029492d";
+  nurPkgs = builtins.getFlake "github:nagy/nur-packages/b9a84be2920e3a741282ea5b005ba2566502d96b";
 
   scriptFiles = lib.filter (f: lib.hasSuffix ".rs" f) (lib.filesystem.listFilesRecursive ./bin);
 
