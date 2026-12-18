@@ -1,11 +1,11 @@
 {
   pkgs ? import <nixpkgs> { },
   lib ? pkgs.lib,
-  nur ? pkgs.nur,
 }:
 
 let
-  mkRustScript = nur.repos.nagy.lib.mkRustScript;
+  # updated 2026-12-18.
+  nurPkgs = builtins.getFlake "github:nagy/nur-packages/f4a69d71cde35cead484675ed0a814b1c029492d";
 
   scriptFiles = lib.filter (f: lib.hasSuffix ".rs" f) (lib.filesystem.listFilesRecursive ./bin);
 
@@ -14,7 +14,7 @@ let
       name = lib.removeSuffix ".rs" (lib.baseNameOf f);
       # agent is a pass-through wrapper (no clap subcommands), so shell
       # completions have nothing to attach to.
-      value = mkRustScript {
+      value = nurPkgs.lib.mkRustScript {
         file = f;
         withCompletions = !lib.hasSuffix "agent.rs" f;
       };
