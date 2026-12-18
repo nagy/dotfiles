@@ -23,6 +23,9 @@ use std::{
     process::{self, Command},
 };
 
+// NIX-RUST-PROGRAM: BWRAP bubblewrap bwrap
+const BWRAP: &str = "bwrap";
+
 /// Deployment configuration, read from `AGENT_CONFIG` at startup and then
 /// extended with the `AGENT_*` environment variables.
 #[derive(Debug, Default, Deserialize)]
@@ -126,7 +129,7 @@ fn main() -> Result<()> {
         command
     };
 
-    let mut b = Command::new("bwrap");
+    let mut b = Command::new(BWRAP);
 
     // Empty, read-only root: everything must be explicitly mounted in.
     b.args(["--tmpfs", "/"]);

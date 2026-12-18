@@ -16,6 +16,9 @@ use anyhow::Result;
 use clap::{CommandFactory, Parser, Subcommand};
 use clap_complete::Shell;
 
+// NIX-RUST-PROGRAM: GIT git git
+const GIT: &str = "git";
+
 /// Report which git-lfs-tracked files are downloaded (content present in the
 /// local LFS object store) in (bare) mirror repos.
 #[derive(Parser)]
@@ -118,7 +121,7 @@ fn run_in_repos(repos: &[PathBuf], f: impl Fn(&Path, bool)) {
 // NUL-separated list of tracked paths at HEAD (also handles paths containing
 // newlines, which the shell's `mapfile -t` would have split).
 fn tracked_files(repo: &Path) -> Vec<String> {
-    let out = Command::new("git")
+    let out = Command::new(GIT)
         .args(["ls-tree", "-r", "-z", "--name-only", "HEAD"])
         .current_dir(repo)
         .output();
@@ -139,7 +142,7 @@ fn tracked_files(repo: &Path) -> Vec<String> {
 // anything bigger is a plain blob and can't be a pointer.
 fn oid_at_head(repo: &Path, f: &str) -> Option<String> {
     let spec = format!("HEAD:{f}");
-    let out = Command::new("git")
+    let out = Command::new(GIT)
         .args(["show", &spec])
         .current_dir(repo)
         .output()
@@ -163,7 +166,7 @@ fn oid_at_head(repo: &Path, f: &str) -> Option<String> {
 // was) the version with oid `oid`; None if not found.
 fn commit_for_oid(repo: &Path, f: &str, oid: &str) -> Option<String> {
     let pickaxe = format!("oid sha256:{oid}");
-    let out = Command::new("git")
+    let out = Command::new(GIT)
         .args(["log", "-1", "--format=%h", "-S", &pickaxe, "--", f])
         .current_dir(repo)
         .output()

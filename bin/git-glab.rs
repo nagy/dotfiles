@@ -52,6 +52,9 @@ use gix::{
 use jiff::Timestamp;
 use serde_json::Value;
 
+// NIX-RUST-PROGRAM: GLAB glab glab
+const GLAB: &str = "glab";
+
 const REF_PREFIX: &str = "refs/gitlab";
 const TYPES: [Type; 4] = [
     Type::MergeRequests,
@@ -428,7 +431,7 @@ fn build_query(per_page: u32, paginate: bool, cursor: Option<i64>) -> Result<Str
 }
 
 fn fetch_page(ty: Type, endpoint: &str) -> Result<Vec<Value>> {
-    let output = Command::new("glab")
+    let output = Command::new(GLAB)
         .args(["api", endpoint, "--output", "ndjson"])
         .stderr(Stdio::inherit())
         .output()
