@@ -30,11 +30,10 @@
 
 (keymap-global-set "s-<f5>" #'my-screenshot)
 
-(defun mute-microphone ()
+(defun nagy-mute-microphone ()
   (interactive)
-  (shell-command-to-string
-   "pactl set-source-mute @DEFAULT_SOURCE@ toggle"))
-
+  (dollar-string "pactl" "set-source-mute" "@DEFAULT_SOURCE@" "toggle"))
+(keymap-global-set "s-?" #'nagy-mute-microphone)
 
 (defun nagy-playerctl-play-pause ()
   (interactive)
@@ -196,6 +195,7 @@ aka xcompose is not properly initialized in the first frame."
                         (seq "s-" (any "A-Z"))
                         (seq "s-" (any "0-9"))
                         "s-ß"
+                        "s-?"
                         "s-<XF86Paste>"
                         "s-<prior>"
                         "s-<next>"
