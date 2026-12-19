@@ -15,8 +15,7 @@
   ;; (setq garbage-collection-messages t)
   (garbage-collect)
   (fset 'garbage-collect #'ignore))
-  ;; (run-with-idle-timer 60 t #'real-garbage-collect)
-
+;; (run-with-idle-timer 60 t #'real-garbage-collect)
 
 (defvar real-garbage-collect (symbol-function 'garbage-collect))
 
@@ -24,7 +23,7 @@
   :preface
   (defun real-garbage-collect ()
     (interactive)
-    (setq values nil)                   ; cleanup references
+    (setq values nil) ; cleanup references
     (clear-image-cache t)
     (prog1 (funcall real-garbage-collect)
       (malloc-trim 0)))

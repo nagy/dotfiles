@@ -50,7 +50,7 @@
   ;; (agent-shell-prefer-viewport-interaction t))
   (agent-shell-show-config-icons nil)
   (agent-shell-show-welcome-message nil)
-  (agent-shell-header-style 'text)  ;; or nil for no header
+  (agent-shell-header-style 'text) ;; or nil for no header
   (agent-shell-text-file-capabilities nil)
   (agent-shell-session-strategy 'new)
   (agent-shell-agent-configs '(agent-shell-pi-make-agent-config))

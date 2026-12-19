@@ -1,7 +1,7 @@
 ;;; nagy-dired.el --- Dired config -*- lexical-binding: t; -*-
 ;; Package-Requires: ((emacs "30.1") buffer-url dired-collapse dired-narrow dired-subtree general nagy-evil)
 
-(require 'nagy-evil)                    ; to preload dired bindings
+(require 'nagy-evil) ; to preload dired bindings
 (eval-when-compile
   (require 'dired))
 
@@ -67,18 +67,18 @@
                ".c3"
                ".css" ".svelte"
                ".typ"
-               ".pk"                    ; GNU Poke
-               ".tf"))                    ; Terraform / OpenTofu
+               ".pk" ; GNU Poke
+               ".tf")) ; Terraform / OpenTofu
 
           eol)
      (1 `(face nagy-intense-blue)))
     (,(rx (group
            (or ".jsonrpc"))
-          (or ".py" ) eol)
+          (or ".py") eol)
      (1 `(face nagy-subtle-blue)))
     (,(rx (group
            (or ".svelte"))
-          (or ".js" ".ts" ) eol)
+          (or ".js" ".ts") eol)
      (1 `(face nagy-subtle-blue)))
     (,(rx (group (or "go.mod" "go.sum"))
           eol)
@@ -96,7 +96,7 @@
     ;; Documentation
     (,(rx (group
            (or ".md" ".rst" ".org" ".txt" ".pdf" ".html" ".gmi"
-               ".mmd"     ;; mermaid uml
+               ".mmd" ;; mermaid uml
                ".journal")) ;; hledger and ledger
 
           eol)
@@ -176,7 +176,6 @@
      (0 (put-text-property (match-beginning 0) (match-end 0) 'invisible t)))
     ("^  find \\. .* -ls$"
      (0 (put-text-property (match-beginning 0) (1+ (match-end 0)) 'invisible t)))))
-
 
 (define-minor-mode drfl-mode
   "drfl-mode."
@@ -269,7 +268,7 @@ Can be used as an advice."
     (revert-buffer-quick))
   :custom
   (dired-dwim-target t)
-  (dired-recursive-copies  'always)
+  (dired-recursive-copies 'always)
   (dired-create-destination-dirs 'ask)
   (dired-deletion-confirmer #'y-or-n-p)
   (dired-keep-marker-rename nil)
@@ -313,7 +312,6 @@ Can be used as an advice."
            "ö" #'browse-url-of-dired-file
            "y" #'nagy-dired-copy-filename-as-kill))
 
-
 (use-package dired-x
   :disabled
   :defer t
@@ -329,7 +327,6 @@ Can be used as an advice."
 
                         eos))
   (dired-omit-verbose nil))
-
 
 (use-package dired-subtree
   ;; :after dired
@@ -380,7 +377,7 @@ Can be used as an advice."
 (use-package wdired
   :custom
   (wdired-allow-to-change-permissions t)
-  (dired-vc-rename-file nil)           ; without this, some problems occurred
+  (dired-vc-rename-file nil) ; without this, some problems occurred
   :bind
   (:map wdired-mode-map
         ([remap save-kill-buffer] . wdired-finish-edit)

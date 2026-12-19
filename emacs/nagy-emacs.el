@@ -23,7 +23,7 @@
     (if (and (= 1 (length (window-list)))
              (assoc ?_ register-alist))
         (jump-to-register ?_)
-      (progn                                ; implicit
+      (progn ; implicit
         (window-configuration-to-register ?_)
         (delete-other-windows)))))
 (keymap-global-set "s-m" #'toggle-maximize-buffer)
@@ -165,19 +165,19 @@ windows when moving the mouse."
   (add-to-list 'display-buffer-alist '("^\\*Help" display-buffer-same-window))
   (add-to-list 'display-buffer-alist '("^\\*info" display-buffer-same-window))
   (add-to-list 'display-buffer-alist '("^\\*Occur" display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Async Shell Command"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Org-Babel"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Process"  display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Async Shell Command" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Org-Babel" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Process" display-buffer-same-window))
   ;; (add-to-list 'display-buffer-alist '("^\\*Embark Export"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\€"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Shell Command"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*compilation"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Diff"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Messages"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Disassemble"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Network Connection"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^Shell Command:"  display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^\\*Pp Eval Output"  display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\€" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Shell Command" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*compilation" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Diff" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Messages" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Disassemble" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Network Connection" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^Shell Command:" display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^\\*Pp Eval Output" display-buffer-same-window))
   ;; This should be rewritten somehow. this might be a performance issue.
   ;; (add-hook 'window-selection-change-functions #'nagy-emacs-window-scroll-bars)
   (advice-add 'text-scale-increase :after #'nagy-emacs-window-scroll-bars)
@@ -203,7 +203,7 @@ windows when moving the mouse."
   (load-prefer-newer t)
   (suggest-key-bindings nil)
   (large-file-warning-threshold (* 1000 1000 1000))
-  (duplicate-line-final-position -1)    ; to last line
+  (duplicate-line-final-position -1) ; to last line
   ;; (backtrace-on-redisplay-error t)
   (browse-url-default-scheme "https")
   (auto-save-default nil)
@@ -215,12 +215,12 @@ windows when moving the mouse."
   (read-minibuffer-restore-windows nil)
   ;; this disables the blinking cursor in the terminal; blink-mode is not enough.
   (visible-cursor nil)
-  (echo-keystrokes 0.02)          ; this has problems with `which-key'
+  (echo-keystrokes 0.02) ; this has problems with `which-key'
   ;; (uniquify-buffer-name-style nil)
   (cursor-in-non-selected-windows nil)
   (create-lockfiles nil)
   (make-backup-files nil)
-  (echo-keystrokes-help nil)            ; emacs 30
+  (echo-keystrokes-help nil) ; emacs 30
   ;; (image-scaling-factor 2.0)
   ;; (browse-url-firefox-program "firefox-esr")
   (browse-url-firefox-program "firefox")
@@ -301,8 +301,8 @@ windows when moving the mouse."
     (setq-local font-lock-keywords '(nil t))
     (font-lock-add-keywords nil
                             '((" \\(\\<open\\>\\) " 1 '(:inherit (success)))
-                              (" \\(\\<run\\>\\) "  1 '(:inherit (nerd-icons-blue bold)))
-                              (" \\(\\<listen\\>\\) "  1 '(:inherit (nerd-icons-yellow bold))))))
+                              (" \\(\\<run\\>\\) " 1 '(:inherit (nerd-icons-blue bold)))
+                              (" \\(\\<listen\\>\\) " 1 '(:inherit (nerd-icons-yellow bold))))))
 
   :config
   (add-hook 'process-menu-mode-hook #'nagy-emacs-process-menu--font-lock)
@@ -315,7 +315,6 @@ windows when moving the mouse."
            [remap evil-replace] #'revert-buffer-quick)
 
   :diminish 'visual-line-mode)
-
 
 ;; This whole thing should rather be written via auto-revert-mode
 (defun nagy--refresh-process-list ()
@@ -424,7 +423,6 @@ windows when moving the mouse."
   :bind
   ("A-s-H-." . highlight-symbol-at-point))
 
-
 (use-package eldoc
   :preface
   ;; from Doom emacs
@@ -453,7 +451,7 @@ windows when moving the mouse."
 ;; TODO increase eldoc delay for sly buffers because the communication with the lisp is
 ;; taking huge cpu.
 
-(use-package replace                    ; occur
+(use-package replace ; occur
   :bind
   (:map occur-edit-mode-map
         ([remap save-kill-buffer] . occur-cease-edit)
@@ -521,14 +519,11 @@ string; otherwise return a 64-character string."
            "Ö" #'eval-buffer))
 ;; "µ" #'macrostep-expand
 
-
-
 (use-package mule-util
   ;; :defer t
   :config
   ;; Does not work in custom and needs :defer t
-  (setq truncate-string-ellipsis "┄"))        ; use smaller char than default
-
+  (setq truncate-string-ellipsis "┄")) ; use smaller char than default
 
 (use-package paren
   :custom
@@ -537,7 +532,7 @@ string; otherwise return a 64-character string."
   (show-paren-when-point-inside-paren t)
   (show-paren-when-point-in-periphery t)
   ;; (show-paren-context-when-offscreen 'overlay)
-  (blink-matching-paren-distance nil)   ;; to reduce false positives
+  (blink-matching-paren-distance nil) ;; to reduce false positives
   :config
   (set-face-attribute 'show-paren-match nil :inherit 'nagy-subtle-blue :background 'unspecified))
 
@@ -575,7 +570,7 @@ string; otherwise return a 64-character string."
     (overlay (overlay-buffer object))))
 
 (defun nagy-length-buffer (orig-fun &rest args)
-  (declare (side-effect-free t))        ; no more pure
+  (declare (side-effect-free t)) ; no more pure
   (cl-typecase (car args)
     (buffer (buffer-size (car args)))
     (window (buffer-size (window-buffer (car args))))
@@ -588,7 +583,7 @@ string; otherwise return a 64-character string."
 ;; (advice-remove 'length #'nagy-length-buffer)
 
 (defun nagy-buffer-size (orig-fun &rest args)
-  (declare (side-effect-free t))        ; no more pure
+  (declare (side-effect-free t)) ; no more pure
   (cl-typecase (car args)
     ;; https://debbugs.gnu.org/cgi/bugreport.cgi?bug=66890
     (string (setcar args (get-buffer (car args)))
@@ -628,7 +623,6 @@ string; otherwise return a 64-character string."
   ;; be acceptable because the usage of `memoize' should be rare
   ;; anyway.
   (setq memoize-default-timeout nil))
-
 
 (defmemoize-by-buffer-contents buffer-line-count-string ()
   ;; (count-lines (point-min) (point-max))
@@ -799,7 +793,6 @@ string; otherwise return a 64-character string."
 ;; (if (eq major-mode 'dired-mode)
 ;;     (dired-revert))
 
-
 (with-eval-after-load 'dired
   (keymap-set dired-mode-map "M-þ" #'nagy-url-actions))
 
@@ -881,7 +874,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
 ;; :hook
 ;; (nxml-mode . xml-format-on-save-mode)
 
-
 (use-package timer-list
   :bind
   (:map timer-list-mode-map
@@ -893,7 +885,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
 ;; (defvar thing-at-point-file-name-chars "-@~/[:alnum:]_.${}#%,:=" "Characters allowable in filenames.")
 ;; (define-thing-chars filename thing-at-point-file-name-chars)
 
-
 ;;;###autoload
 (defun json-parse-file (file &rest args)
   "Read the first JSON object contained in FILE and return it."
@@ -901,7 +892,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
   (with-temp-buffer
     (insert-file-contents file)
     (apply #'json-parse-buffer args)))
-
 
 (defmacro anaphoric-dolist (expr &rest body)
   (let ((anaphoric-pcase--result (make-symbol "anaphoric-pcase--result")))
@@ -938,9 +928,9 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
       ('emacs-lisp-mode
        (narrow-to-defun))
       ((or 'nix-mode)
-       (-let (( (beg . end) (save-mark-and-excursion
-                              (mark-paragraph)
-                              (cons (point) (mark)))))
+       (-let (((beg . end) (save-mark-and-excursion
+                             (mark-paragraph)
+                             (cons (point) (mark)))))
          (narrow-to-region beg end)))
       ;; (narrow-to-paragraph)
 
@@ -961,11 +951,10 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
 (use-package package
   :custom
   (package-menu-async nil)
-  (package-archives nil)  ;; they are provided as static directories
+  (package-archives nil) ;; they are provided as static directories
   :defer t)
 ;; :config
 ;; (evil-set-initial-state 'package-menu-mode 'normal)
-
 
 ;; This should be placed in (use-package emacs)
 (use-package minibuffer
@@ -979,7 +968,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
   :custom
   (url-privacy-level '(email)))
 
-
 (use-package register
   :custom
   (register-use-preview 'never)
@@ -991,7 +979,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
 ;;       ("s-r" . jump-to-register)
 ;;       )
 
-
 (cl-defgeneric gather (config)
   config)
 
@@ -999,8 +986,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
   (json-parse-string str))
 ;; :object-type 'alist
 ;; :array-type 'list
-
-
 
 (with-eval-after-load 'ts
   (cl-defmethod gather ((obj ts))
@@ -1019,7 +1004,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
 (cl-defgeneric ungather (config)
   nil
   (user-error "Ungather not implemented for: %s" config))
-
 
 (defun jump-to-proc (arg)
   (interactive "P")
@@ -1058,7 +1042,6 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
   :init
   ;; calendar-buffer
   (nagy-same-window "^\\*Calendar\\*$"))
-
 
 ;; TODO maybe replace this with `global-text-scale-adjust'.
 (defun font-size-larger ()

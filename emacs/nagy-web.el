@@ -46,7 +46,6 @@
   :bind
   ("H-M-w" . wat-mode))
 
-
 ;; (add-to-list 'eglot-server-programs
 ;;              '((js-mode js-ts-mode typescript-mode typescript-ts-mode tsx-ts-mode)
 ;;                . ("deno" "lsp" :initializationOptions (:enable t

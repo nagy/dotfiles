@@ -40,9 +40,9 @@
     (catch 'matcher
       (while (re-search-forward "\\(?:\\sw\\|\\s_\\)+" end t)
         (let ((ppss (save-excursion (syntax-ppss))))
-          (cond ((nth 3 ppss)           ; strings
+          (cond ((nth 3 ppss) ; strings
                  (search-forward "\"" end t))
-                ((nth 4 ppss)           ; comments
+                ((nth 4 ppss) ; comments
                  (forward-line +1))
                 ((let ((symbol (intern-soft (match-string-no-properties 0))))
                    (and (cond ((null symbol) nil)

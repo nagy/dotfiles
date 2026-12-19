@@ -69,7 +69,7 @@ each section of type `file'."
   (add-to-list 'display-buffer-alist '("^magit-revision" display-buffer-same-window))
   (add-to-list 'display-buffer-alist '("^magit-stash" display-buffer-same-window))
   (add-to-list 'display-buffer-alist '("^magit-process:" display-buffer-same-window))
-  (add-to-list 'display-buffer-alist '("^magit-diff:"  display-buffer-same-window))
+  (add-to-list 'display-buffer-alist '("^magit-diff:" display-buffer-same-window))
   (add-to-list 'display-buffer-alist '("^magit:" display-buffer-same-window))
   ;; Temporarily unset these two key because they interfere with ediff mode.
   (setf (alist-get 'magit-push transient-values)
@@ -134,7 +134,6 @@ each section of type `file'."
   :general
   (:states 'normal :keymaps 'with-editor-mode-map
            "ö" #'with-editor-finish))
-
 
 ;; NIX-EMACS-PACKAGE: browse-at-remote
 (defvar-local nagy-magit-browse-at-remote--fixed-url nil)

@@ -55,7 +55,6 @@
 ;; (evil-collection-pdf-setup)
 ;; (evil-set-initial-state 'pdf-view-mode 'normal)
 
-
 (defun take-screenshot ()
   (interactive)
   (let* ((default-directory temporary-file-directory)
@@ -93,7 +92,6 @@
 (use-package llama)
 ;; :config
 ;; (llama-fontify-mode)
-
 
 ;; ;; NIX-EMACS-PACKAGE: sparql-mode
 ;; (use-package sparql-mode

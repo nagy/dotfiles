@@ -11,12 +11,11 @@
   :demand t
   :bind
   ("H-M-e" . emacs-lisp-mode))
-  ;;             :eval-when-compile "ℂ"
-  ;; :config
-  ;; (add-hook! emacs-lisp-mode
-  ;;   ;; This adds the paragraph symbol as valid function character
-  ;;   (set-char-table-range (syntax-table) ?§ '(2)))
-
+;;             :eval-when-compile "ℂ"
+;; :config
+;; (add-hook! emacs-lisp-mode
+;;   ;; This adds the paragraph symbol as valid function character
+;;   (set-char-table-range (syntax-table) ?§ '(2)))
 
 ;; (when init-file-debug
 ;;   (require 'benchmark-init)

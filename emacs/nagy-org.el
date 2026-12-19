@@ -173,11 +173,11 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   ("s-ø" . find-file-org)
   ("<XF86Copy>" . org-open-at-point-global)
   (:map org-mode-map
-        ("H-j"   . org-next-visible-heading)
-        ("H-k"   . org-previous-visible-heading)
+        ("H-j" . org-next-visible-heading)
+        ("H-k" . org-previous-visible-heading)
         ("H-s-n" . org-narrow-to-subtree)
-        ("H-h"   . org-info-find-node)
-        ("s-."   . org-ctrl-c-ctrl-c)
+        ("H-h" . org-info-find-node)
+        ("s-." . org-ctrl-c-ctrl-c)
         ("<key-chord> f j" . org-ctrl-c-ctrl-c)
         ("M-ŋ" . org-update-all-dblocks)
         ("C-H-#" . org-edit-special)
@@ -210,7 +210,6 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
     \n
     "* First Headline" \n
     \n))
-
 
 (defun find-file-directory-org ()
   (interactive)
@@ -351,12 +350,10 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
      ("w" . "https://en.wikipedia.org/wiki/")
      ("wiki" . "https://en.wikipedia.org/wiki/"))))
 
-
 ;; NIX-EMACS-PACKAGE: orglink
 ;; https://github.com/tarsius/orglink
 (use-package orglink
   :defer t)
-
 
 (with-eval-after-load 'thingatpt
   (add-to-list 'thing-at-point-uri-schemes "gh:")
@@ -369,7 +366,6 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   (add-to-list 'browse-url-default-handlers '("\\`gl:" . browse-url--org-link))
   (add-to-list 'browse-url-default-handlers '("\\`npm:" . browse-url--org-link))
   (add-to-list 'browse-url-default-handlers '("\\`pypi:" . browse-url--org-link)))
-
 
 ;; NIX-EMACS-PACKAGE: outorg
 (use-package outorg
@@ -385,18 +381,15 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   :init
   (nagy-same-window "^\\*outorg-edit-buffer\\*"))
 
-
 ;; NIX-EMACS-PACKAGE: outshine
 (use-package outshine
   :defer t)
-
 
 ;; ;; NIX-EMACS-PACKAGE: org-pretty-table
 ;; (use-package org-pretty-table
 ;;   :defer t
 ;;   :hook
 ;;   (org-mode . org-pretty-table-mode))
-
 
 ;; NIX-EMACS-PACKAGE: denote
 (use-package denote
@@ -418,9 +411,8 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
                (auto-insert-mode 1))
       (apply orig-fun args)))
   (advice-add 'denote :around #'nagy-disable-auto-insert-mode)
-  (with-eval-after-load 'nagy-dired     ; to wait for drfl-mode
+  (with-eval-after-load 'nagy-dired ; to wait for drfl-mode
     (add-hook 'dired-mode-hook #'denote-dired-mode)))
-
 
 ;; NIX-EMACS-PACKAGE: org-transclusion
 (use-package org-transclusion

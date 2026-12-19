@@ -32,7 +32,6 @@
          ("M-p" . hledger/prev-entry)
          ("M-n" . hledger/next-entry)))
 
-
 (declare-function hledger-get-accounts "hledger-reports")
 (defun embark-target-hledger-account-at-point ()
   (when-let* ((it (member (thing-at-point 'filename t)
@@ -54,7 +53,6 @@
   (interactive "MAccount:")
   (message "%S"
            (shell-command-to-string (format "hledger bal %s" account))))
-
 
 (provide 'nagy-hledger)
 ;;; nagy-hledger.el ends here

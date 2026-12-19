@@ -30,7 +30,7 @@
   (avy-background nil)
   ;; (avy-single-candidate-jump t)
   (avy-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l
-                 ?q ?w ?e ?r       ?i ?o ?p)))
+                 ?q ?w ?e ?r ?i ?o ?p)))
 
 ;; NIX-EMACS-PACKAGE: expand-region
 (use-package expand-region

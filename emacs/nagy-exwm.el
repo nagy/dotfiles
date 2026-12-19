@@ -90,10 +90,9 @@
                    ?┃ ?⍜ ?⋋ ?⋌ ?⏚ ?⎎ ?▱ ?◺ ?◸ ?▰ ?◿ ?◹
                    ?☈ ?↯ ?⇊ ?⇉ ?⇇ ?⇈ ?‼ ?↜ ?↝ ?⋱ ?⚆ ?∵ ?⏢ ?▫ ?⍼
                    ?⚀ ?⚁ ?⚂ ?⚃ ?⚄ ?⚅ ?⎵ ?⋔ ?⎍ ?⌂ ?δ))
-   (set-fontset-font t it (font-spec :family "Iosevka Comfy")))
- (dolist (it '(?▮ ?⧻))
-   (set-fontset-font t it (font-spec :family "IosevkaTerm Nerd Font"))))
-
+  (set-fontset-font t it (font-spec :family "Iosevka Comfy")))
+(dolist (it '(?▮ ?⧻))
+  (set-fontset-font t it (font-spec :family "IosevkaTerm Nerd Font"))))
 
 (defvar brightness--value 0)
 
@@ -201,7 +200,7 @@ aka xcompose is not properly initialized in the first frame."
                         "s-<next>"
                         "s-<home>"
                         "s-<end>"
-                        "s-SPC"      ;; find-file-home
+                        "s-SPC" ;; find-file-home
                         "s-<return>" ;; eshell
                         "s-<escape>" ;; exwm-reset
                         "s-<f1>"
@@ -218,10 +217,10 @@ aka xcompose is not properly initialized in the first frame."
                         "<XF86MonBrightnessDown>"
                         "<XF86MonBrightnessUp>"
                         "s-<XF86Tools>"
-                        "s-⨏"    ;; bookmark
-                        "s-ſ"    ;; bookmark
-                        "s-þ"    ;; bookmark
-                        "s-»"    ;; browse-url-from-kill
+                        "s-⨏" ;; bookmark
+                        "s-ſ" ;; bookmark
+                        "s-þ" ;; bookmark
+                        "s-»" ;; browse-url-from-kill
                         "H-<f2>" ;; `nagy-cycle-themes'
                         "s-D"
                         "s-·" ;; `dired-jump-proc'
@@ -288,7 +287,6 @@ aka xcompose is not properly initialized in the first frame."
   ("s-<next>" . tab-next)
   ("s-<home>" . tab-first))
 
-
 (defun delete-window-or-tab (&optional WINDOW)
   (interactive)
   (if (= 1 (length (window-list)))
@@ -309,9 +307,8 @@ aka xcompose is not properly initialized in the first frame."
     (user-error "No display for terminal."))
   (apply #'start-process
          "terminal" nil "alacritty"
-         "--option" (format "font.size=%d" (/  (face-attribute 'default :height) 9))
+         "--option" (format "font.size=%d" (/ (face-attribute 'default :height) 9))
          (cl-remove-if-not #'identity args)))
-
 
 (defun htop ()
   (interactive)
@@ -388,7 +385,7 @@ aka xcompose is not properly initialized in the first frame."
 (defun buffer-from-clipboard ()
   (interactive)
   (switch-to-buffer (generate-new-buffer "*clipboard*"))
-  (text-mode)                           ;; To get rid of `fundamental-mode'
+  (text-mode) ;; To get rid of `fundamental-mode'
   (insert (or (gui-selection-value)
               (car kill-ring)))
   (goto-char (point-min))

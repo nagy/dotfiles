@@ -40,10 +40,10 @@ Derived modes, such as `magit-log-select-mode', are included."
   "Number of hashes passed to one background verification job.")
 
 (defconst nagy-magit-signatures-faces
-  '((?G . magit-signature-good)        (?B . magit-signature-bad)
-    (?U . magit-signature-untrusted)   (?X . magit-signature-expired)
+  '((?G . magit-signature-good) (?B . magit-signature-bad)
+    (?U . magit-signature-untrusted) (?X . magit-signature-expired)
     (?Y . magit-signature-expired-key) (?R . magit-signature-revoked)
-    (?E . magit-signature-error)       (?N . magit-hash))
+    (?E . magit-signature-error) (?N . magit-hash))
   "Map from signature status character to face.")
 
 (defvar nagy-magit-signatures-cache (make-hash-table :test #'equal)
@@ -202,10 +202,10 @@ Hashes with a cached status or a job in flight are not MISSING."
 ;; Loading transient here would cost half a second of startup time.
 (with-eval-after-load 'magit-log
   (transient-replace-suffix
-      'magit-log 'transient:magit-log-infix-arguments:--show-signature
+    'magit-log 'transient:magit-log-infix-arguments:--show-signature
     '("-S" (lambda ()
-              (format "Commit signatures %s"
-                      (if nagy-magit-signatures-show "on" "off")))
+             (format "Commit signatures %s"
+                     (if nagy-magit-signatures-show "on" "off")))
       nagy-magit-signatures-toggle :transient t)))
 
 (provide 'nagy-magit-signatures)

@@ -21,7 +21,7 @@
 (use-package winner
   :custom
   ;; without this, in eat the C-C keys are incorrectly bound.
-  (winner-dont-bind-my-keys t)          ; but does not seem to work
+  (winner-dont-bind-my-keys t) ; but does not seem to work
   :bind
   ("s-u" . winner-undo)
   ("s-U" . winner-redo))
@@ -78,15 +78,15 @@
           (elpher-mode . paragraph)
           (nix-mode . paragraph)
           (text-mode . sentence)))
-          ;; The depth-zero entry of point with every row that it
-          ;; prints below itself, however deep the cursor sits.
-          ;; (tired-mode . tired-subtree)))
+  ;; The depth-zero entry of point with every row that it
+  ;; prints below itself, however deep the cursor sits.
+  ;; (tired-mode . tired-subtree)))
   :commands focus-mode
   :bind
   ("H-M-f" . focus-mode)
   :config
   (add-hook 'modus-themes-after-load-theme-hook #'nagy/fix-focus-face))
-  ;; (add-hook 'tired-after-redraw-hook #'nagy/focus-tired-redraw))
+;; (add-hook 'tired-after-redraw-hook #'nagy/focus-tired-redraw))
 
 ;; NIX-EMACS-PACKAGE: ws-butler
 (use-package ws-butler

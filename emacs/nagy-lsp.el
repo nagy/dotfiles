@@ -44,9 +44,9 @@
            "s-k" #'eglot-shutdown-all
            "⊢" #'eglot-format-buffer)
   (:states 'normal :keymaps 'eglot-mode-map))
-           ;; "ſ" #'eglot-code-actions ;; this gives deprecation warnings to #'refactor
-           ;; "ẞ" #'eglot-code-action-quickfix ;; this gives deprecation warnings to #'refactor-quickfix
-           ;; "M-æ" #'eglot-code-actions ;; this gives deprecation warnings to #'refactor
+;; "ſ" #'eglot-code-actions ;; this gives deprecation warnings to #'refactor
+;; "ẞ" #'eglot-code-action-quickfix ;; this gives deprecation warnings to #'refactor-quickfix
+;; "M-æ" #'eglot-code-actions ;; this gives deprecation warnings to #'refactor
 
 ;; NIX-EMACS-PACKAGE: consult-eglot
 ;; (use-package consult-eglot)

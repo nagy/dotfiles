@@ -19,7 +19,7 @@
     (eww-mode)
     (setq-local shr-inhibit-images t)
     (eww url))
-    ;; (evil-scroll-line-down 7)
+  ;; (evil-scroll-line-down 7)
 
   (add-to-list 'browse-url-handlers
                '("^file:///nix/store/.*hyperspec.*/Body/" . my-browser-url-eww-hyperspec))
@@ -73,7 +73,6 @@
            "Ö" #'sly-mrepl-previous-input-or-button
            "C-ö" #'sly-mrepl-next-input-or-button
            "ö" #'nagy-common-lisp-sly-mrepl-return))
-
 
 (use-package lisp-mode
   :bind

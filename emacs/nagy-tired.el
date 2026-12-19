@@ -49,13 +49,13 @@
      (,(rx (or "book.journal") eos) (:underline t))
      (,(rx (or "README.org" "README.md") eos) (:underline t))
      (,(rx (or "default.nix" "flake.nix") eos) (:underline t))
-     (,(rx (or "go.mod" ) eos) (:underline t))
+     (,(rx (or "go.mod") eos) (:underline t))
      ;; Nix
      (,(rx (group "." (or "nix") eos)) nagy-intense-green 1)
      ;; Data
      (,(rx (group "." (or "json" "yaml" "yml" "jsonl" "toml" "xml" "csv" "ron"
                           "feather" "parquet"))
-           (? "." (or "zst" "br")) eos)
+           (?  "." (or "zst" "br")) eos)
       nagy-intense-red 1)
      ;; Media, photos
      (,(rx (group "." (or "png" "jpg" "jpeg" "webp" "jxl" "svg" "avif")
@@ -103,7 +103,7 @@
                           "busctl" "gh" "glab" "ss"))
            "." (or "json" "yaml" "yml" "jsonl" "toml" "xml" "csv" "ron"
                    "feather" "parquet")
-           (? "." (or "zst" "br")) eos)
+           (?  "." (or "zst" "br")) eos)
       nagy-subtle-red 1)
      ;; Code, minor.  They follow the plain extension rules they
      ;; overlap, because a later rule wins.

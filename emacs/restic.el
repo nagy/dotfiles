@@ -21,7 +21,6 @@
                     "--json")
        (restic--sort-cache it)))
 
-
 (defun restic--sort-cache (cache)
   (--sort (if (string= (gethash "time" it) (gethash "time" other))
               (string> (gethash "id" it) (gethash "id" other))
@@ -93,7 +92,6 @@
     (setq-local nagy-list--columns restic--nagy-list--columns)
     (setq-local nagy-list--data (make-restic-backend-for-path first))
     (nagy-list-mode)))
-
 
 ;; * seq.el Integration
 (cl-defmethod seqp ((_object restic))

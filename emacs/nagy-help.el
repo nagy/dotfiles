@@ -26,10 +26,10 @@
   (put 'helpful--bookmark-jump 'bookmark-handler-type "Helpful")
   :bind
   ([remap describe-function] . helpful-callable)
-  ([remap describe-command]  . helpful-command)
+  ([remap describe-command] . helpful-command)
   ([remap describe-variable] . helpful-variable)
-  ([remap describe-key]      . helpful-key)
-  ([remap describe-symbol]   . helpful-symbol)
+  ([remap describe-key] . helpful-key)
+  ([remap describe-symbol] . helpful-symbol)
   (:map helpful-mode-map
         ([remap dired-jump] . helpful-jump-to-definition)))
 
@@ -104,7 +104,7 @@
   :general
   (:states 'normal :keymaps 'Info-mode-map
            "f" #'Info-follow-nearest-node
-           "SPC" nil))                    ; was #'Info-scroll-up
+           "SPC" nil)) ; was #'Info-scroll-up
 
 ;; TODO
 ;; add public urls via (Info-url-for-node "(elisp)Display Property")
@@ -122,7 +122,7 @@
   :defer t
   :custom
   ;; (woman-fill-frame t)
-  (woman-default-indent 7))              ;; to emulate GNU man formatting
+  (woman-default-indent 7)) ;; to emulate GNU man formatting
 
 (provide 'nagy-help)
 ;;; nagy-help.el ends here

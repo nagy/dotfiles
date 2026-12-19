@@ -14,28 +14,28 @@
 ;; Backwards compatibility for modus-themes 5 to modus-themes 4 code
 
 ;; Background-tinted faces — for use as :inherit targets
-(defface nagy-nuanced-green  '((t)) "Subtle green background face."  :group 'emacs)
-(defface nagy-nuanced-red    '((t)) "Subtle red background face."    :group 'emacs)
-(defface nagy-nuanced-cyan   '((t)) "Subtle cyan background face."   :group 'emacs)
-(defface nagy-intense-blue   '((t)) "Intense blue background face."  :group 'emacs)
-(defface nagy-intense-cyan   '((t)) "Intense cyan background face."  :group 'emacs)
-(defface nagy-intense-green  '((t)) "Intense green background face." :group 'emacs)
-(defface nagy-intense-red    '((t)) "Intense red background face."   :group 'emacs)
+(defface nagy-nuanced-green '((t)) "Subtle green background face." :group 'emacs)
+(defface nagy-nuanced-red '((t)) "Subtle red background face." :group 'emacs)
+(defface nagy-nuanced-cyan '((t)) "Subtle cyan background face." :group 'emacs)
+(defface nagy-intense-blue '((t)) "Intense blue background face." :group 'emacs)
+(defface nagy-intense-cyan '((t)) "Intense cyan background face." :group 'emacs)
+(defface nagy-intense-green '((t)) "Intense green background face." :group 'emacs)
+(defface nagy-intense-red '((t)) "Intense red background face." :group 'emacs)
 (defface nagy-intense-magenta '((t)) "Intense magenta background face." :group 'emacs)
 (defface nagy-intense-yellow '((t)) "Intense yellow background face." :group 'emacs)
-(defface nagy-subtle-blue    '((t)) "Subtle blue background face."    :group 'emacs)
-(defface nagy-subtle-cyan    '((t)) "Subtle cyan background face."    :group 'emacs)
-(defface nagy-subtle-red     '((t)) "Subtle red background face."     :group 'emacs)
-(defface nagy-subtle-yellow  '((t)) "Subtle yellow background face."  :group 'emacs)
-(defface nagy-subtle-green   '((t)) "Subtle green background face."   :group 'emacs)
+(defface nagy-subtle-blue '((t)) "Subtle blue background face." :group 'emacs)
+(defface nagy-subtle-cyan '((t)) "Subtle cyan background face." :group 'emacs)
+(defface nagy-subtle-red '((t)) "Subtle red background face." :group 'emacs)
+(defface nagy-subtle-yellow '((t)) "Subtle yellow background face." :group 'emacs)
+(defface nagy-subtle-green '((t)) "Subtle green background face." :group 'emacs)
 
 ;; Foreground-only faces
-(defface nagy-fg-red-intense    '((t)) "Intense red foreground face."    :group 'emacs)
-(defface nagy-fg-red-faint      '((t)) "Faint red foreground face."      :group 'emacs)
+(defface nagy-fg-red-intense '((t)) "Intense red foreground face." :group 'emacs)
+(defface nagy-fg-red-faint '((t)) "Faint red foreground face." :group 'emacs)
 (defface nagy-fg-yellow-intense '((t)) "Intense yellow foreground face." :group 'emacs)
-(defface nagy-fg-yellow-faint   '((t)) "Faint yellow foreground face."   :group 'emacs)
-(defface nagy-fg-green-intense  '((t)) "Intense green foreground face."  :group 'emacs)
-(defface nagy-fg-green-faint    '((t)) "Faint green foreground face."    :group 'emacs)
+(defface nagy-fg-yellow-faint '((t)) "Faint yellow foreground face." :group 'emacs)
+(defface nagy-fg-green-intense '((t)) "Intense green foreground face." :group 'emacs)
+(defface nagy-fg-green-faint '((t)) "Faint green foreground face." :group 'emacs)
 
 (use-package modus-themes
   :demand t
@@ -116,7 +116,7 @@ so a hard error aborts EXWM start-up."
        `(mode-line ((,c :box (:line-width 2))))
        `(mode-line-inactive ((,c :foreground ,fg-main :box (:line-width 2 :color ,bg-main) :background ,bg-main)))
        ;; (set-face-attribute 'tab-bar-tab nil :inherit 'unspecified) ;; remove 'bold
-       `(tab-bar-tab          ((,c :box (:line-width 2 :color ,fg-main))))
+       `(tab-bar-tab ((,c :box (:line-width 2 :color ,fg-main))))
        `(tab-bar-tab-inactive ((,c :box (:line-width 2 :color ,bg-main) :background ,bg-main))) ;; use same-color box to fix "jumping"
        `(tab-bar ((,c :box nil :background ,bg-main)))
        `(tab-line ((,c :box nil :background ,bg-main))))))
@@ -124,26 +124,26 @@ so a hard error aborts EXWM start-up."
   (defun nagy-modus-themes--register-derived-faces ()
     "Register colors on `nagy-*' faces in the active Modus theme."
     (when-let* ((theme (modus-themes-get-current-theme)))
-      (let ((bg-faces '((nagy-nuanced-green  . bg-green-nuanced)
-                        (nagy-nuanced-red    . bg-red-nuanced)
-                        (nagy-nuanced-cyan   . bg-cyan-nuanced)
-                        (nagy-intense-blue   . bg-blue-intense)
-                        (nagy-intense-cyan   . bg-cyan-intense)
-                        (nagy-intense-green  . bg-green-intense)
-                        (nagy-intense-red    . bg-red-intense)
+      (let ((bg-faces '((nagy-nuanced-green . bg-green-nuanced)
+                        (nagy-nuanced-red . bg-red-nuanced)
+                        (nagy-nuanced-cyan . bg-cyan-nuanced)
+                        (nagy-intense-blue . bg-blue-intense)
+                        (nagy-intense-cyan . bg-cyan-intense)
+                        (nagy-intense-green . bg-green-intense)
+                        (nagy-intense-red . bg-red-intense)
                         (nagy-intense-magenta . bg-magenta-intense)
                         (nagy-intense-yellow . bg-yellow-intense)
-                        (nagy-subtle-blue    . bg-blue-subtle)
-                        (nagy-subtle-cyan    . bg-cyan-subtle)
-                        (nagy-subtle-red     . bg-red-subtle)
-                        (nagy-subtle-yellow  . bg-yellow-subtle)
-                        (nagy-subtle-green   . bg-green-subtle)))
-            (fg-faces '((nagy-fg-red-intense    . red-intense)
-                        (nagy-fg-red-faint      . red-faint)
+                        (nagy-subtle-blue . bg-blue-subtle)
+                        (nagy-subtle-cyan . bg-cyan-subtle)
+                        (nagy-subtle-red . bg-red-subtle)
+                        (nagy-subtle-yellow . bg-yellow-subtle)
+                        (nagy-subtle-green . bg-green-subtle)))
+            (fg-faces '((nagy-fg-red-intense . red-intense)
+                        (nagy-fg-red-faint . red-faint)
                         (nagy-fg-yellow-intense . yellow-intense)
-                        (nagy-fg-yellow-faint   . yellow-faint)
-                        (nagy-fg-green-intense  . green-intense)
-                        (nagy-fg-green-faint    . green-faint)))
+                        (nagy-fg-yellow-faint . yellow-faint)
+                        (nagy-fg-green-intense . green-intense)
+                        (nagy-fg-green-faint . green-faint)))
             (specs nil))
         ;; Background-tinted faces
         (pcase-dolist (`(,face . ,bg-color) bg-faces)
@@ -167,7 +167,7 @@ so a hard error aborts EXWM start-up."
   ("H-<f2>" . nagy-cycle-themes)
   :custom
   (modus-themes-bold-constructs t)
-  (modus-themes-slanted-constructs t)   ; kursiv
+  (modus-themes-slanted-constructs t) ; kursiv
   ;; (modus-themes-org-blocks 'tinted-background)
   (modus-themes-mixed-fonts t)
   (modus-themes-variable-pitch-ui nil)
@@ -238,7 +238,6 @@ so a hard error aborts EXWM start-up."
   ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy--fix-paren-face 100) ;; needs to be at the end
   :hook
   (modus-themes-after-load-theme . nagy--fix-paren-face))
-
 
 ;; NIX-EMACS-PACKAGE: nerd-icons
 (use-package nerd-icons

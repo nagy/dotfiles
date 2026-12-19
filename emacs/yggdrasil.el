@@ -24,7 +24,6 @@
                          :command command
                          :-gathered nil)))
 
-
 (cl-defstruct yggdrasil-peer address remote up inbound uptime key)
 (map-extras-define-for-struct yggdrasil-peer (address remote up inbound uptime key))
 

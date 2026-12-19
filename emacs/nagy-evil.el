@@ -55,7 +55,6 @@
   ("s-K" . evil-window-move-very-top)
   ("s-L" . evil-window-move-far-right))
 
-
 ;; NIX-EMACS-PACKAGE: evil-collection
 (use-package evil-collection
   :demand t
@@ -94,14 +93,12 @@
      apropos
      calendar
      image-dired
-     replace                            ; for occur
+     replace ; for occur
      ;; gnus
      bookmark
      vc-dir
      vc-git
      doc-view)))
-
-
 
 ;; NIX-EMACS-PACKAGE: evil-numbers
 (use-package evil-numbers
@@ -126,15 +123,14 @@
            "g +" #'evil-numbers/inc-at-pt-incremental
            "g -" #'evil-numbers/dec-at-pt-incremental))
 
-
 ;; NIX-EMACS-PACKAGE: evil-surround
 (use-package evil-surround
   ;; :defer t
   :config
   (global-evil-surround-mode))
-  ;; :bind
-  ;; ("H-(" . evil-surround-region)
-  ;; ("H-)" . evil-surround-delete)
+;; :bind
+;; ("H-(" . evil-surround-region)
+;; ("H-)" . evil-surround-delete)
 
 ;; (use-package evil-collection-calc
 ;;   :config
@@ -253,7 +249,7 @@
   (key-chord-register-keys ?- ?w)
   (key-chord-register-keys ?- ?h)
   ;; (global-set-key (kbd "<key-chord> - <") #'vertico-flat-mode)  ; this causes "-" to be slow while in insert mode
-  (key-chord-define evil-insert-state-map  "jk" #'evil-normal-state)
+  (key-chord-define evil-insert-state-map "jk" #'evil-normal-state)
   ;; (key-chord-define evil-insert-state-map  "kj" #'evil-normal-state) ; may be a bit overkill
   ;; (key-chord-define evil-emacs-state-map "jk" #'evil-normal-state) ; makes eat terminal slow
 
@@ -263,8 +259,6 @@
            ;; keep the binding available.
            "C-." nil
            "M-." nil)) ;; This opens up M-. back to xref-find-definitions
-
-
 
 (use-package tar-mode
   :general
@@ -330,7 +324,7 @@
            (add-to-list 'evil-goggles--commands it))
   (evil-goggles-mode 1))
 
-(defun show-date()
+(defun show-date ()
   "Show the current date as a message."
   (interactive)
   ;; prevent tramp problems
@@ -391,8 +385,8 @@
         ("H-l" . ghostel-line-mode))
   (:map ghostel-line-mode-map
         ("H-l" . ghostel-char-mode))
-        ;; ("<normal-state> <key-chord> f h" . embark-dwim)
-        ;; ("<normal-state> <key-chord> f j" . embark-act)
+  ;; ("<normal-state> <key-chord> f h" . embark-dwim)
+  ;; ("<normal-state> <key-chord> f j" . embark-act)
   (:map evil-normal-state-map
         ("<key-chord> - x" . ghostel)))
 

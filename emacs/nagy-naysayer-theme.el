@@ -15,23 +15,23 @@
   :demand t
   :preface
   (defconst nagy-naysayer-palette
-    '((bg-main . "#062329")        ; page background
-      (bg-alt  . "#0b3335")        ; panels / highlight-line
-      (bg-hover . "#0d3a3d")       ; hover
-      (bg-border . "#126367")      ; line-fg / borders
+    '((bg-main . "#062329") ; page background
+      (bg-alt . "#0b3335") ; panels / highlight-line
+      (bg-hover . "#0d3a3d") ; hover
+      (bg-border . "#126367") ; line-fg / borders
       ;; #126367, same as the docs.rs scrollbar thumb
-      (bg-inactive . "#041a1e")    ; inset
-      (bg-region . "#0000ff")      ; selection
-      (fg-main . "#d1b897")        ; text (tan)
-      (fg-alt  . "#c1d1e3")        ; variables/methods
-      (fg-faint . "#7ad0c6")       ; constants
-      (fg-comment . "#44b340")     ; comments
-      (fg-string . "#2ec09c")      ; strings
-      (fg-macro . "#8cde94")       ; macros/punctuation
-      (fg-keyword . "#ffffff")     ; keywords
-      (line-fg . "#4a8b91")        ; line numbers
+      (bg-inactive . "#041a1e") ; inset
+      (bg-region . "#0000ff") ; selection
+      (fg-main . "#d1b897") ; text (tan)
+      (fg-alt . "#c1d1e3") ; variables/methods
+      (fg-faint . "#7ad0c6") ; constants
+      (fg-comment . "#44b340") ; comments
+      (fg-string . "#2ec09c") ; strings
+      (fg-macro . "#8cde94") ; macros/punctuation
+      (fg-keyword . "#ffffff") ; keywords
+      (line-fg . "#4a8b91") ; line numbers
       (line-fg-current . "#f0e8da")
-      (blue . "#66d9ef")           ; monokai accents
+      (blue . "#66d9ef") ; monokai accents
       (violet . "#ae81ff")
       (green . "#a6e22e")
       (yellow . "#e6db74")
@@ -186,11 +186,11 @@ Other enabled themes remain enabled, so `disable-theme' falls back to them."
                  `(mode-line ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2)))) ; same bg as the inactive mode-line
                  `(mode-line-active ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2)))) ; Emacs 29+ real face
                  `(mode-line-inactive ((t :foreground ,.fg-main :box (:line-width 2 :color ,.bg-main) :background ,.bg-main)))
-                 `(tab-bar-tab          ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2 :color ,.fg-main)))) ; readable fg, no "text" bg
+                 `(tab-bar-tab ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2 :color ,.fg-main)))) ; readable fg, no "text" bg
                  `(tab-bar-tab-inactive ((t :box (:line-width 2 :color ,.bg-main) :background ,.bg-main))) ;; same-color box to fix "jumping"
                  `(tab-bar ((t :box nil :background ,.bg-main)))
-                 `(tab-line-tab          ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2 :color ,.fg-main)))) ; readable fg, no "text" bg
-                 `(tab-line-tab-current  ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2 :color ,.fg-main))))
+                 `(tab-line-tab ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2 :color ,.fg-main)))) ; readable fg, no "text" bg
+                 `(tab-line-tab-current ((t :foreground ,.fg-main :background ,.bg-main :box (:line-width 2 :color ,.fg-main))))
                  `(tab-line-tab-inactive ((t :background ,.bg-main :box (:line-width 2 :color ,.bg-main)))) ;; same-color box to fix "jumping"
                  `(tab-line ((t :box nil :background ,.bg-main)))))))))
 

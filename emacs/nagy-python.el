@@ -11,7 +11,7 @@
   ;; or use https://github.com/scop/emacs-ruff-format
   (reformatter-define ruff-format
     :group 'python
-    :program "ruff"      ; needs ruff >= 0.1.2
+    :program "ruff" ; needs ruff >= 0.1.2
     ;; :args `("format" "--stdin-filename" ,input-file "-")
     ;; it needs to reference to buffer-file-name to respect project settings
     :args `("format" "--stdin-filename" ,(or (buffer-file-name) input-file)))
@@ -53,7 +53,6 @@
   :hook
   (hy-mode . lispy-mode))
 
-
 (use-package hy-shell
   :defer t
   :preface
@@ -61,8 +60,7 @@
   :config
   (advice-add 'run-hy :around #'nagy-replace-switch-to-buffer-other-window)
   ;; this does not work in :custom because it is a variable
-  (setq hy-shell--interpreter-args nil))      ; remove --spy
-
+  (setq hy-shell--interpreter-args nil)) ; remove --spy
 
 (provide 'nagy-python)
 ;;; nagy-python.el ends here

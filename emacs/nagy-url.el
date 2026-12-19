@@ -29,7 +29,6 @@
            "⨎" #'nagy-url-browse-firefox
            "»" #'buffer-url-copy))
 
-
 ;;; Buffer URL and file lists
 
 ;; This section is inactive on purpose.  Uncomment the whole block to

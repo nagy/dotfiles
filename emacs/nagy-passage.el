@@ -70,12 +70,10 @@ waits for input."
   ;; TODO pr this upstream
   (advice-add 'password-store-otp-token :filter-return #'string-trim-right))
 
-
 ;; NIX-EMACS-PACKAGE: age
 (use-package age
   :config
   (age-file-enable))
-
 
 ;; NIX-EMACS-PACKAGE: passage
 (use-package passage
@@ -99,7 +97,6 @@ waits for input."
   (:states 'normal
            "🔑" #'passage))
 
-
 (use-package passage-store
   :after age
   :preface
@@ -116,14 +113,12 @@ This currently requires that `age-default-identity' and
   :config
   (advice-add 'passage-store--run-1 :around #'nagy-passage-store-respect-age-variables))
 
-
 (use-package passage-store-otp
   :defer t
   :config
   ;; To remove the "^J" from the line ending
   ;; TODO pr this upstream
   (advice-add 'passage-store-otp-token :filter-return #'string-trim-right))
-
 
 (provide 'nagy-passage)
 ;;; nagy-passage.el ends here

@@ -12,10 +12,9 @@
   :defer t
   :custom
   (dape-buffer-window-arrangement 'right))
-  ;; :config
-  ;; (repeat-mode 1)
-  ;; :bind
-
+;; :config
+;; (repeat-mode 1)
+;; :bind
 
 (with-eval-after-load 'dape
   (add-to-list 'dape-configs
@@ -29,7 +28,7 @@
                  :mode "debug"
                  :type "go"
                  :program ".")))
-                 ;; :args [""]
+;; :args [""]
 
 ;; (evil-global-set-key 'normal (kbd "ð") dape-global-map)
 ;; (evil-define-key 'normal prog-mode-map (kbd "ð") dape-global-map)

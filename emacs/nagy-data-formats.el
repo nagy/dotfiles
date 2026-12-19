@@ -62,19 +62,18 @@
 
 (use-package toml-ts-mode
   :defer t)
-  ;; :config
-  ;; (add-to-list 'paren-face-modes 'toml-ts-mode)
-  ;; (defvar my/toml-ts-bracket-rules
-  ;;   (treesit-font-lock-rules
-  ;;    :language 'toml
-  ;;    :feature 'bracket
-  ;;    :override t
-  ;;    '((["[" "]" "{" "}"]) @nagy-subtle-yellow)))
-  ;; (add-hook 'toml-ts-mode-hook
-  ;;           (lambda ()
-  ;;             (setq-local treesit-font-lock-settings
-  ;;                         (append treesit-font-lock-settings my/toml-ts-bracket-rules))))
-
+;; :config
+;; (add-to-list 'paren-face-modes 'toml-ts-mode)
+;; (defvar my/toml-ts-bracket-rules
+;;   (treesit-font-lock-rules
+;;    :language 'toml
+;;    :feature 'bracket
+;;    :override t
+;;    '((["[" "]" "{" "}"]) @nagy-subtle-yellow)))
+;; (add-hook 'toml-ts-mode-hook
+;;           (lambda ()
+;;             (setq-local treesit-font-lock-settings
+;;                         (append treesit-font-lock-settings my/toml-ts-bracket-rules))))
 
 (add-to-list 'major-mode-remap-alist '(conf-toml-mode . toml-ts-mode))
 
@@ -98,7 +97,6 @@
   :bind
   ("H-M-c" . csv-mode))
 
-
 ;; NIX-EMACS-PACKAGE: pandoc
 (use-package pandoc
   :preface
@@ -111,7 +109,7 @@
                               "--to=plain"
                               "--wrap=none"
                               "--from=html")
-         (switch-to-buffer  buffer)
+         (switch-to-buffer buffer)
          (goto-char (point-min))
          (text-mode)))))
   ;; (olivetti-mode)
@@ -128,7 +126,7 @@
                               "--to=org"
                               "--wrap=none"
                               "--from=html")
-         (switch-to-buffer  buffer)
+         (switch-to-buffer buffer)
          (goto-char (point-min))
          (org-mode))))))
 

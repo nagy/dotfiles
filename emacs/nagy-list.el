@@ -58,7 +58,6 @@ That means, KEY can also be a cons."
       (buffer-url-get t)
       (force-mode-line-update))))
 
-
 (defun nagy-list--format-1 (value &optional prevalue)
   (pcase value
     ;; Some predefined formats
@@ -137,8 +136,7 @@ That means, KEY can also be a cons."
                  'font-lock-face 'marginalia-number))
 
     (_ (string-replace "\n" "" (prin1-to-string value)))))
-    ;; (_ (format "%s" value))
-
+;; (_ (format "%s" value))
 
 (defun nagy-list-table-entries ()
   (seq-map (lambda (obj)

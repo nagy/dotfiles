@@ -25,9 +25,9 @@
   :bind
   ("C-s--" . vertico-flat-mode)
   (:map vertico-map
-        ("C-j"   . vertico-next)
+        ("C-j" . vertico-next)
         ("C-M-j" . vertico-next-group)
-        ("C-k"   . vertico-previous)
+        ("C-k" . vertico-previous)
         ("C-M-k" . vertico-previous-group)
         ;; ("C-n"   . vertico-next)
         ;; ("C-p"   . vertico-previous)
@@ -35,8 +35,8 @@
         ("<prior>" . vertico-scroll-down)
         ;; ("s-j"   . vertico-next)
         ;; ("s-k"   . vertico-previous)
-        ("H-j"   . vertico-next)
-        ("H-k"   . vertico-previous))
+        ("H-j" . vertico-next)
+        ("H-k" . vertico-previous))
 
   (:map minibuffer-local-map
         ("s--" . vertico-flat-mode)
@@ -45,7 +45,6 @@
   (:states 'insert :keymaps 'vertico-map
            "C-n" #'vertico-next
            "C-p" #'vertico-previous))
-
 
 (use-package vertico-quick
   :custom
@@ -113,38 +112,37 @@
   (setopt consult-ripgrep-args
           (concat consult-ripgrep-args " --sort=path")))
 
-
 (use-package consult-imenu
   :defer t
   :general
   (:states 'normal
            "ø" #'consult-imenu)
-           ;; "M-ø" #'imenu-list
+  ;; "M-ø" #'imenu-list
 
   :config
   (setq consult-imenu-config
         '((emacs-lisp-mode
            :toplevel "Section"
-           :types ((?f "Functions"  font-lock-function-name-face)
-                   (?m "Macros"    font-lock-function-name-face)
+           :types ((?f "Functions" font-lock-function-name-face)
+                   (?m "Macros" font-lock-function-name-face)
                    (?M "Major modes" font-lock-function-name-face)
-                   (?p "Package"   font-lock-constant-face)
-                   (?t "Types"     font-lock-type-face)
-                   (?S "Section"   org-document-info)
+                   (?p "Package" font-lock-constant-face)
+                   (?t "Types" font-lock-type-face)
+                   (?S "Section" org-document-info)
                    (?v "Variables" font-lock-variable-name-face)))
           (lisp-mode
-           :types ((?t "Types"      font-lock-type-face)
-                   (?v "Variables"  font-lock-variable-name-face)))
+           :types ((?t "Types" font-lock-type-face)
+                   (?v "Variables" font-lock-variable-name-face)))
           (magit-status-mode
            :toplevel "Staged changes"
-           :types ((?s "Unstaged changes"  modus-themes-diff-removed)
-                   (?s "Staged changes"  modus-themes-diff-added)
-                   (?S "Stashes"        font-lock-function-name-face)
-                   (?c "Recent commits"  modus-themes-diff-removed)))
+           :types ((?s "Unstaged changes" modus-themes-diff-removed)
+                   (?s "Staged changes" modus-themes-diff-added)
+                   (?S "Stashes" font-lock-function-name-face)
+                   (?c "Recent commits" modus-themes-diff-removed)))
           (magit-refs-mode
            :toplevel "Branches"
-           :types ((?b "Branches"  modus-themes-diff-added)
-                   (?t "Tags"     font-lock-function-name-face))))))
+           :types ((?b "Branches" modus-themes-diff-added)
+                   (?t "Tags" font-lock-function-name-face))))))
 
 ;; NIX-EMACS-PACKAGE: orderless
 (use-package orderless
@@ -189,7 +187,6 @@
     (orderless-matching-styles '(orderless-initialism
                                  orderless-literal
                                  orderless-regexp))))
-
 
 ;; NIX-EMACS-PACKAGE: marginalia
 (use-package marginalia
@@ -269,12 +266,12 @@
   :defer t
   :preface
   (defun nagy-vertico--replace-pop-to-buffer-set-buffer (orig-fun &rest args)
-   (cl-letf (((symbol-function 'pop-to-buffer) #'set-buffer))
-     (apply orig-fun args)))
+    (cl-letf (((symbol-function 'pop-to-buffer) #'set-buffer))
+      (apply orig-fun args)))
   :config
   (advice-add 'embark-consult-export-location-occur :around #'nagy-vertico--replace-pop-to-buffer-set-buffer)
   (advice-add 'embark-consult--export-grep :around #'nagy-vertico--replace-pop-to-buffer-set-buffer))
-  ;; (add-to-list 'display-buffer-alist '("^\\*Embark Export: ." . display-buffer-same-window))
+;; (add-to-list 'display-buffer-alist '("^\\*Embark Export: ." . display-buffer-same-window))
 
 ;; NIX-EMACS-PACKAGE: consult-dir
 (use-package consult-dir

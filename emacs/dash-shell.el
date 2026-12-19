@@ -44,7 +44,6 @@
             zerop
             (cl-assert it t "Shell command with non-nil exitcode: %s %S %S" first rest (buffer-string)))))))
 
-
 ;;;###autoload
 (defun dollar (&rest spec)
   (-shell--case spec))
@@ -113,7 +112,6 @@
            (push value result))
           (_
            (error "Unknown bwrap flag: --%s %S" optname value)))))
-
 
 
     (nreverse result)))
