@@ -101,6 +101,8 @@ Other enabled themes remain enabled, so `disable-theme' falls back to them."
                (append
                 (nreverse specs)
                 (list
+                 `(org-hide ((t :foreground ,.bg-main)))
+                 `(org-indent ((t :inherit fixed-pitch :foreground ,.bg-main)))
                  `(org-block ((t :background ,.bg-alt)))
                  `(org-code ((t :foreground ,.fg-org-code :background ,.bg-alt)))
                  `(org-block-begin-line ((t :background unspecified)))
@@ -111,7 +113,7 @@ Other enabled themes remain enabled, so `disable-theme' falls back to them."
                  `(window-divider ((t :foreground ,.fg-window-divider)))
                  `(dired-header ((t :height unspecified :foundry unspecified)))
                  `(magit-section-heading ((t :inherit font-lock-keyword-face)))
-                 `(fixed-pitch ((t :height unspecified)))
+                 `(fixed-pitch ((t :family "IBM Plex Mono" :height unspecified)))
                  `(header-line ((t :background unspecified)))
                  `(eros-result-overlay-face ((t :background unspecified :box (:line-width -1 :color ,.fg-main))))
                  `(error ((t :foreground ,.red :weight normal)))

@@ -93,7 +93,7 @@ so a hard error aborts EXWM start-up."
                           :foreground "gray20")))
        `(dired-header ((,c :height unspecified :foundry unspecified)))
        `(magit-section-heading ((,c :inherit modus-themes-heading-3)))
-       `(fixed-pitch ((,c :height unspecified)))
+       `(fixed-pitch ((,c :family "IBM Plex Mono" :height unspecified)))
        `(header-line ((,c :background unspecified)))
        `(eros-result-overlay-face ((,c :background unspecified :box (:line-width -1 :color ,fg-main))))
        `(flymake-error ((,c :underline unspecified :inherit nagy-intense-red)))

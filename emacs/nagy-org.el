@@ -3,6 +3,105 @@
 
 (require 'general)
 
+(set-face-attribute 'variable-pitch nil
+                    :family "IBM Plex Sans"
+                    :height 1.05)
+
+(defun nagy-prose-font-setup ()
+  "Use variable pitch for prose and keep code and tables fixed pitch."
+  (variable-pitch-mode 1)
+  (dolist (face (if (eq major-mode 'markdown-ts-mode)
+                    '(markdown-ts-code-block-markup-hidden)
+                  '(org-code
+                    org-verbatim
+                    org-block
+                    org-block-begin-line
+                    org-block-end-line
+                    org-inline-src-block
+                    org-table
+                    org-table-row
+                    org-table-header
+                    org-formula)))
+    (face-remap-add-relative face 'fixed-pitch)))
+
+(defvar-local nagy-org--keyword-align-width-cache nil)
+(defvar-local nagy-org--keyword-align-target '(0))
+
+(defun nagy-org--keyword-align-env-key ()
+  "Return font and face state affecting keyword alignment."
+  (let* ((modern (bound-and-true-p org-modern-mode))
+         (keyword-option (and modern (bound-and-true-p org-modern-keyword))))
+    (list (eq keyword-option t)
+          (and (stringp keyword-option) keyword-option)
+          (bound-and-true-p buffer-face-mode)
+          (bound-and-true-p buffer-face-mode-face)
+          (and (boundp 'text-scale-mode-amount) text-scale-mode-amount)
+          (face-attribute 'variable-pitch :family)
+          (face-attribute 'variable-pitch :height)
+          (face-attribute 'fixed-pitch :family)
+          (face-attribute 'org-meta-line :family)
+          (face-attribute 'org-document-info-keyword :family)
+          (face-attribute 'org-meta-line :inherit)
+          (face-attribute 'org-document-info-keyword :inherit)
+          (face-attribute 'default :family)
+          (face-attribute 'default :height)
+          (bound-and-true-p custom-enabled-themes)
+          (frame-char-width)
+          (frame-char-height))))
+
+(defun nagy-org--keyword-align-update (&optional check-tick)
+  "Update keyword alignment target if font state or keywords changed.
+When CHECK-TICK is non-nil, also recompute when buffer text changed."
+  (let* ((env (nagy-org--keyword-align-env-key))
+         (tick (buffer-chars-modified-tick))
+         (cache nagy-org--keyword-align-width-cache))
+    (when (or (null cache)
+              (not (equal env (nth 0 cache)))
+              (and check-tick (not (equal tick (nth 1 cache)))))
+      (let* ((hide (nth 0 env))
+             (replacement (nth 1 env))
+             (width 0))
+        (save-excursion
+          (goto-char (point-min))
+          (while (re-search-forward "^[ \t]*\\(#\\+\\)\\([^ \t\n:]+\\):" nil t)
+            (let* ((name (match-string-no-properties 2))
+                   (face (if (member (downcase name)
+                                     '("title" "subtitle" "author" "email" "date"))
+                             'org-document-info-keyword
+                           'org-meta-line))
+                   (prefix (concat
+                            (buffer-substring-no-properties (match-beginning 0)
+                                                            (match-beginning 1))
+                            (cond
+                             (hide name)
+                             (replacement (concat replacement name))
+                             (t (concat (match-string-no-properties 1) name)))
+                            ":")))
+              (setq width (max width
+                               (string-pixel-width
+                                (propertize (concat prefix " ") 'face face)
+                                (current-buffer)))))))
+        (setq nagy-org--keyword-align-width-cache (list env tick width))
+        (setq nagy-org--keyword-align-target (list width))))
+    nagy-org--keyword-align-target))
+
+(defun nagy-org--keyword-align-pre-redisplay (_window)
+  "Refresh keyword alignment after font or frame changes."
+  (nagy-org--keyword-align-update))
+
+(defun nagy-org--keyword-align-setup ()
+  "Initialize keyword alignment in the current Org buffer."
+  (nagy-org--keyword-align-update)
+  (add-hook 'pre-redisplay-functions #'nagy-org--keyword-align-pre-redisplay nil t))
+
+(defun nagy-org--unfontify-keyword-align (beg end)
+  "Remove keyword alignment display properties between BEG and END."
+  (let ((pos (text-property-any beg end 'nagy-org-keyword-align t)))
+    (while pos
+      (let ((next (next-single-property-change pos 'nagy-org-keyword-align nil end)))
+        (remove-list-of-text-properties pos next '(nagy-org-keyword-align display))
+        (setq pos (text-property-any next end 'nagy-org-keyword-align t))))))
+
 ;; NIX-EMACS-PACKAGE: org
 (use-package org
   :commands (find-file-org)
@@ -25,7 +124,26 @@
   (org-hide-emphasis-markers t)
   :hook
   (org-mode . visual-line-mode)
+  (org-mode . nagy-prose-font-setup)
+  (org-mode . nagy-org--keyword-align-setup)
   :config
+  ;; Keep list bullets and indentation fixed-pitch so wrapped lines align.
+  (font-lock-add-keywords
+   'org-mode
+   '(("^\\(?:[ \t]*\\(?:[-+]\\|[0-9]+[.)]\\)[ \t]+\\|[ \t]+\\*[ \t]+\\|[ \t]+\\)"
+      0 'fixed-pitch prepend)))
+  (advice-add 'org-unfontify-region :before #'nagy-org--unfontify-keyword-align)
+  ;; Align #+keyword: values to the widest keyword prefix in the buffer.
+  (font-lock-add-keywords
+   'org-mode
+   '(("^[ \t]*\\(#\\+\\)\\([^ \t\n:]+\\):\\([ \t]+\\)"
+      (3 (progn
+           (nagy-org--keyword-align-update t)
+           (list 'face nil
+                 'nagy-org-keyword-align t
+                 'display
+                 '(space :align-to nagy-org--keyword-align-target))))))
+   t)
   (defun find-file-org ()
     (interactive)
     (find-file (format "%s/TODOs.org" org-directory)))
@@ -144,10 +262,30 @@
   :mode "\\.md$"
   :custom
   (markdown-ts-hide-markup t)
+  :hook
+  (markdown-ts-mode . nagy-prose-font-setup)
   :bind
   ("H-M-m" . markdown-ts-mode))
 
 ;; (add-to-list 'major-mode-remap-alist '(markdown-mode . markdown-ts-mode))
+
+;; Optional global A/B toggle:
+;; (define-minor-mode nagy-prose-font-mode
+;;   "Use variable-pitch prose font in Markdown TS and Org buffers."
+;;   :global t
+;;   :lighter nil
+;;   (if nagy-prose-font-mode
+;;       (progn
+;;         (add-hook 'markdown-ts-mode-hook #'nagy-prose-font-setup)
+;;         (add-hook 'org-mode-hook #'nagy-prose-font-setup))
+;;     (remove-hook 'markdown-ts-mode-hook #'nagy-prose-font-setup)
+;;     (remove-hook 'org-mode-hook #'nagy-prose-font-setup))
+;;   (dolist (buf (buffer-list))
+;;     (with-current-buffer buf
+;;       (when (derived-mode-p 'markdown-ts-mode 'org-mode)
+;;         (variable-pitch-mode (if nagy-prose-font-mode 1 -1))))))
+;;
+;; (nagy-prose-font-mode 1)
 
 (defun find-file-directory-markdown ()
   (interactive)
