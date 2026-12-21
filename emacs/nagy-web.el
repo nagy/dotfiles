@@ -24,7 +24,7 @@
   (:map js-json-mode-map
         ("C-⊢" . jq-format-buffer))
   :hook
-  (js-json-mode-hook . jq-format-on-save-mode)
+  (js-json-mode . jq-format-on-save-mode)
   :general
   (:states 'normal :keymaps 'js-json-mode-map
            "⊢" #'jq-format-buffer))
@@ -132,7 +132,7 @@
   ("H-k" . scroll-down-command)
   ("H-y" . eww-copy-page-url)
   ;; :hook
-  ;; (eww-mode-hook . variable-pitch-mode)
+  ;; (eww-mode . variable-pitch-mode)
   :general
   (:states 'normal :keymaps 'eww-mode-map
            "r" #'eww-reload
@@ -200,8 +200,8 @@
   :init
   (nagy-same-window "^\\*CID: ")
   :hook
-  (cid-decode-hook . nagy-cid-mode-set-url)
-  (cid-decode-hook . nagy-cid-mode-cd)
+  (cid-decode . nagy-cid-mode-set-url)
+  (cid-decode . nagy-cid-mode-cd)
   :bind
   (:map cid-mode-map
         ([emap eww-copy-page-url] . cid-copy-cid)))

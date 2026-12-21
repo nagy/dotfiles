@@ -17,7 +17,7 @@
   ;;       "f" nil  ;; was special-lispy-flow
   ;;       )
   ;; :hook
-  ;; (emacs-lisp-mode-hook . lispy-mode)
+  ;; (emacs-lisp-mode . lispy-mode)
   :bind
   ("s-(" . lispy-mode)
   ("s-)" . lispyville-mode)
@@ -44,7 +44,7 @@
         ("C-M-S-o" . lispy-oneline)
         ("M-S-RET" . lispy-multiline))
   :hook
-  (lispy-mode-hook . lispyville-mode)
+  (lispy-mode . lispyville-mode)
   :general
   (:states 'normal :keymaps 'lispyville-mode-map
            "¢" #'lispy-clone

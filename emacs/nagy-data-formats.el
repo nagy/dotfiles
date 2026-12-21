@@ -34,7 +34,7 @@
   ;; :mode "\\.jq\\'"
   ;; :interpreter "jq"
   ;; :hook
-  ;; (jq-mode-hook . jqfmt-on-save-mode)
+  ;; (jq-mode . jqfmt-on-save-mode)
   :bind
   (:map jq-mode-map
         ("C-⊢" . jqfmt-buffer))
@@ -52,7 +52,7 @@
     :program "yq"
     :args `("--prettyPrint" ,(or (buffer-file-name) input-file)))
   :hook
-  (yaml-ts-mode-hook . yq-format-on-save-mode)
+  (yaml-ts-mode . yq-format-on-save-mode)
   :bind
   ("H-M-y" . yaml-ts-mode))
 
@@ -84,7 +84,7 @@
   ;; :custom
   ;; (toml-ts-cargo-mode-...)
   :hook
-  (toml-ts-mode-hook . toml-ts-cargo-mode))
+  (toml-ts-mode . toml-ts-cargo-mode))
 
 ;; * CSV
 

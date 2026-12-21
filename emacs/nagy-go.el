@@ -23,7 +23,7 @@
 (use-package go-mod-ts-extras-mode
   :defer t
   :hook
-  (go-mod-ts-mode-hook . go-mod-ts-extras-mode))
+  (go-mod-ts-mode . go-mod-ts-extras-mode))
 
 (provide 'nagy-go)
 ;;; nagy-go.el ends here

@@ -55,7 +55,7 @@
   ;; TODO make this work:
   ;; (evil-define-key 'normal ibuffer-mode-map "," nil)
   :hook
-  (ibuffer-mode-hook . nagy-project--ibuffer-cd-tmp))
+  (ibuffer-mode . nagy-project--ibuffer-cd-tmp))
 
 ;; NIX-EMACS-PACKAGE: tablist
 (use-package tablist

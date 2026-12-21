@@ -42,8 +42,8 @@
                        "description"
                        "macroexpansion")))
   ;;   :hook
-  ;;   (sly-inspector-mode-hook . visual-line-mode)
-  ;;   (sly-db-mode-hook . visual-line-mode)
+  ;;   (sly-inspector-mode . visual-line-mode)
+  ;;   (sly-db-mode . visual-line-mode)
   :general
   (:states 'normal :keymaps 'lisp-mode-map
            "ö" #'sly-eval-defun)

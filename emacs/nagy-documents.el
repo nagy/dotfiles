@@ -17,8 +17,8 @@
         ("M-m" . pdf-view-midnight-minor-mode))
 
   :hook
-  (pdf-view-mode-hook . pdf-view-themed-minor-mode)
-  (pdf-view-mode-hook . pdf-view-fit-page-to-window)
+  (pdf-view-mode . pdf-view-themed-minor-mode)
+  (pdf-view-mode . pdf-view-fit-page-to-window)
   :config
   (pdf-tools-install-noverify)
   ;; do not issue warning
@@ -88,7 +88,7 @@
   (:map typst-ts-mode-map
         ("C-⊢" . typstyle-buffer))
   :hook
-  (typst-ts-mode-hook . typstyle-on-save-mode)
+  (typst-ts-mode . typstyle-on-save-mode)
   :general
   (:states 'normal :keymaps 'typst-ts-mode-map
            "⊢" #'typstyle-buffer))

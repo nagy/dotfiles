@@ -72,8 +72,8 @@
   ;; ("H-l" . magit-log-buffer-file)
 
   :hook
-  (prog-mode-hook . visual-line-mode)
-  (prog-mode-hook . display-line-numbers-mode)
+  (prog-mode . visual-line-mode)
+  (prog-mode . display-line-numbers-mode)
   :general
   (:states 'normal :keymaps 'prog-mode-map
            "ö" #'save-buffer

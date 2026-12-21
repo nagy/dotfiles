@@ -7,9 +7,9 @@
   :defines (nix-repl-mode-abbrev-table inferior-emacs-lisp-mode-abbrev-table)
   :diminish abbrev-mode
   :hook
-  (prog-mode-hook . abbrev-mode)
-  (comint-mode-hook . abbrev-mode)
-  (text-mode-hook . abbrev-mode)
+  (prog-mode . abbrev-mode)
+  (comint-mode . abbrev-mode)
+  (text-mode . abbrev-mode)
   :config
   (with-eval-after-load 'nix-repl
     (define-abbrev nix-repl-mode-abbrev-table "wpkgs" "with import <nixpkgs> { }; " nil :system t))

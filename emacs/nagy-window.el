@@ -94,8 +94,8 @@
   :custom
   (ws-butler-keep-whitespace-before-point nil)
   :hook
-  (prog-mode-hook . ws-butler-mode)
-  (text-mode-hook . ws-butler-mode))
+  (prog-mode . ws-butler-mode)
+  (text-mode . ws-butler-mode))
 
 (provide 'nagy-window)
 ;;; nagy-window.el ends here

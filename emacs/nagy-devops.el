@@ -29,7 +29,7 @@
   :init
   (nagy-same-window "^\\*GitLab ")
   :hook
-  (gitlab-job-log-mode-hook . display-line-numbers-mode)
+  (gitlab-job-log-mode . display-line-numbers-mode)
   :general
   (:states 'normal :keymaps 'gitlab-detail-mode-map
            "a" #'magit-status)
@@ -63,7 +63,7 @@
   (:states 'normal :keymaps 'terraform-mode-map
            "⊢" #'terraform-fmt-buffer)
   :hook
-  (terraform-mode-hook . terraform-fmt-on-save-mode))
+  (terraform-mode . terraform-fmt-on-save-mode))
   ;; :config
   ;; (push '(terraform-mode "terraform-ls" "serve") eglot-server-programs)
 

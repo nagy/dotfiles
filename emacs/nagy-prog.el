@@ -32,7 +32,7 @@
     :args '("-i" "2" "--case-indent" "--space-redirects"))
 
   :hook
-  (sh-mode-hook . shfmt-on-save-mode)
+  (sh-mode . shfmt-on-save-mode)
   :general
   (:states 'normal :keymaps 'sh-mode-map
            "⊢" #'shfmt-buffer))

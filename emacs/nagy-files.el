@@ -37,7 +37,7 @@
   :custom
   (auto-revert-verbose nil)
   :hook
-  (dired-mode-hook . auto-revert-mode)
+  (dired-mode . auto-revert-mode)
   :bind
   ("C-⧖" . auto-revert-mode))
 

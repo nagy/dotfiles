@@ -21,9 +21,9 @@
    '("repl" "--expr" "with import <nixpkgs> {}; builtins // lib // pkgs // pkgs.nur.repos.nagy.lib"))
   :defer t
   ;; :hook
-  ;; (nix-mode-hook . eglot-ensure)
+  ;; (nix-mode . eglot-ensure)
   :hook
-  (nix-mode-hook . nixfmt-on-save-mode)
+  (nix-mode . nixfmt-on-save-mode)
   :general
   (:states 'normal :keymaps 'nix-mode-map
            "⊢" #'nixfmt-buffer)
@@ -109,8 +109,8 @@
   :custom
   (nix-prettify-char "┃▒"))
 ;; :hook
-;; (dired-mode-hook . nix-prettify-mode)
-;; (nix-repl-mode-hook . nix-prettify-mode)
+;; (dired-mode . nix-prettify-mode)
+;; (nix-repl-mode . nix-prettify-mode)
 
 
 ;; TODO has an lsp nls
@@ -123,7 +123,7 @@
     :args '("format"))
   :defer t
   :hook
-  (nickel-mode-hook . nickel-format-on-save-mode))
+  (nickel-mode . nickel-format-on-save-mode))
 
 ;; NIX-EMACS-PACKAGE: nixos
 (use-package nixos

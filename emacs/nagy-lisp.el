@@ -7,7 +7,7 @@
         ("s-." . scheme-send-last-sexp)
         ("s--" . scheme-send-definition)))
   ;; :hook
-  ;; (scheme-mode-hook . lispy-mode)
+  ;; (scheme-mode . lispy-mode)
 
 ;; NIX-EMACS-PACKAGE: sotlisp
 (use-package sotlisp
@@ -24,7 +24,7 @@
   :defer t
   :preface
   :hook
-  (emacs-lisp-mode-hook . parinfer-rust-mode)
+  (emacs-lisp-mode . parinfer-rust-mode)
   :config
   (require 'xdg)
   :custom

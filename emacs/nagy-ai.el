@@ -71,7 +71,7 @@
               (when (string-match-p "\\*agent-shell-diff\\*" (buffer-name))
                 (evil-emacs-state))))
   :hook
-  (agent-shell-mode-hook . yublin-mode)
+  (agent-shell-mode . yublin-mode)
   :bind
   ("C-Ð" . agent-shell)
   (:map agent-shell-mode-map

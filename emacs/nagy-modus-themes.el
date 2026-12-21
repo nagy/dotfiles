@@ -183,10 +183,10 @@ so a hard error aborts EXWM start-up."
                                            (fg-region unspecified)))
 
   :hook
-  (modus-themes-after-load-theme-hook . nagy-modus-themes--set-environment)
-  (modus-themes-after-load-theme-hook . ala-fix-theme)
-  (modus-themes-after-load-theme-hook . nagy-modus-themes--register-custom-faces)
-  (modus-themes-after-load-theme-hook . nagy-modus-themes--register-derived-faces)
+  (modus-themes-after-load-theme . nagy-modus-themes--set-environment)
+  (modus-themes-after-load-theme . ala-fix-theme)
+  (modus-themes-after-load-theme . nagy-modus-themes--register-custom-faces)
+  (modus-themes-after-load-theme . nagy-modus-themes--register-derived-faces)
   :config
   ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy-modus-themes--set-environment)
   ;; (add-hook 'modus-themes-after-load-theme-hook #'ala-fix-theme)
@@ -237,7 +237,7 @@ so a hard error aborts EXWM start-up."
   (add-to-list 'paren-face-modes 'fennel-mode)
   ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy--fix-paren-face 100) ;; needs to be at the end
   :hook
-  (modus-themes-after-load-theme-hook . nagy--fix-paren-face))
+  (modus-themes-after-load-theme . nagy--fix-paren-face))
 
 
 ;; NIX-EMACS-PACKAGE: nerd-icons

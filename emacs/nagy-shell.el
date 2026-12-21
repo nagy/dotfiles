@@ -36,7 +36,7 @@
   ;;     (comint-interrupt-subjob)))
   ;; (add-hook 'kill-buffer-hook #'nagy-comint-kill-buffer-h)
   :hook
-  (comint-mode-hook . visual-line-mode)
+  (comint-mode . visual-line-mode)
   :custom
   ;; can freeze emacs on something like sleep 10 if non-nil
   ;; https://old.reddit.com/r/emacs/comments/14377k9/weekly_tips_tricks_c_thread/jn8igpu/
@@ -103,7 +103,7 @@
   ;; :config
   ;; (advice-add 'ielm-return :after #'evil-normal-state)
   :hook
-  (inferior-emacs-lisp-mode-hook . nagy-shell-ielm-hook)
+  (inferior-emacs-lisp-mode . nagy-shell-ielm-hook)
   :bind
   ("M-s-→" . ielm)
   (:map inferior-emacs-lisp-mode-map

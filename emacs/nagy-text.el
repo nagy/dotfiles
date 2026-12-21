@@ -20,12 +20,12 @@
   ;; lks  -> looks
   ;; tking  -> thinking
   :hook
-  (text-mode-hook . yublin-mode))
+  (text-mode . yublin-mode))
 
 ;; NIX-EMACS-PACKAGE: highlight-quoted
 (use-package highlight-quoted
   :hook
-  (emacs-lisp-mode-hook . highlight-quoted-mode))
+  (emacs-lisp-mode . highlight-quoted-mode))
 
 (use-package highlight-defined
   :preface
@@ -76,7 +76,7 @@
   :config
   (list)
   :hook
-  (emacs-lisp-mode-hook . nagy-text-activate-el-fl))
+  (emacs-lisp-mode . nagy-text-activate-el-fl))
 
 (use-package word-wrap-mode
   :config
@@ -121,7 +121,7 @@
 ;; emacs-lisp-mode has been loaded).
 ;; (cyphejor-mode 1)
 ;; TODO carry over doom autoload
-;; (emacs-lisp-mode-hook . highlight-defined-mode)
+;; (emacs-lisp-mode . highlight-defined-mode)
 
 (provide 'nagy-text)
 ;;; nagy-text.el ends here

@@ -418,7 +418,7 @@ windows when moving the mouse."
   ;; :config
   ;; (add-hook 'font-lock-mode-hook 'nagy-emacs-hilock-highlight 'append)
   ;; :hook
-  ;; (font-lock-mode-hook . nagy-emacs-hilock-highlight)
+  ;; (font-lock-mode . nagy-emacs-hilock-highlight)
   :diminish 'hi-lock-mode
   :bind
   ("A-s-H-." . highlight-symbol-at-point))
@@ -536,7 +536,7 @@ string; otherwise return a 64-character string."
 
 ;; (use-package debug
 ;;   :hook
-;;   (debugger-mode-hook . visual-line-mode)
+;;   (debugger-mode . visual-line-mode)
 ;;   :bind
 ;;   (:map debugger-mode-map
 ;;         ("H-w" . edebug-where)))
@@ -871,7 +871,7 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
   (:map nxml-mode-map
         ("C-⊢" . xml-format-buffer)))
 ;; :hook
-;; (nxml-mode-hook . xml-format-on-save-mode)
+;; (nxml-mode . xml-format-on-save-mode)
 
 
 (use-package timer-list

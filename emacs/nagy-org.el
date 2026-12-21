@@ -24,7 +24,7 @@
   ;; (org-startup-align-all-tables t)
   (org-hide-emphasis-markers t)
   :hook
-  (org-mode-hook . visual-line-mode)
+  (org-mode . visual-line-mode)
   :config
   (defun find-file-org ()
     (interactive)
@@ -89,7 +89,7 @@
 ;; ;; NIX-EMACS-PACKAGE: org-superstar
 ;; (use-package org-superstar
 ;;   :hook
-;;   (org-mode-hook . org-superstar-mode)
+;;   (org-mode . org-superstar-mode)
 ;;   :custom
 ;;   (org-superstar-leading-bullet ""))
 
@@ -231,7 +231,7 @@
 ;; (use-package org-pretty-table
 ;;   :defer t
 ;;   :hook
-;;   (org-mode-hook . org-pretty-table-mode))
+;;   (org-mode . org-pretty-table-mode))
 
 
 ;; NIX-EMACS-PACKAGE: denote
@@ -245,7 +245,7 @@
   :bind
   ("H-M-d" . denote)
   ;; :hook
-  ;; (dired-mode-hook . denote-dired-mode)
+  ;; (dired-mode . denote-dired-mode)
   :config
   (defun nagy-disable-auto-insert-mode (orig-fun &rest args)
     (if auto-insert-mode
@@ -266,7 +266,7 @@
 (use-package org-jxl-images
   :defer t
   :hook
-  (org-mode-hook . org-jxl-inline-mode))
+  (org-mode . org-jxl-inline-mode))
 
 ;; NIX-EMACS-PACKAGE: org-tidy
 (use-package org-tidy
@@ -307,13 +307,13 @@
   :defer t
   :commands (pretty-tables-for-org-mode)
   :hook
-  (org-mode-hook . pretty-tables-for-org-mode))
+  (org-mode . pretty-tables-for-org-mode))
 
 (use-package pretty-tables-for-markdown
   :defer t
   :commands (pretty-tables-for-markdown-mode)
   :hook
-  (markdown-ts-mode-hook . pretty-tables-for-markdown-mode))
+  (markdown-ts-mode . pretty-tables-for-markdown-mode))
 
 (provide 'nagy-org)
 ;;; nagy-org.el ends here

@@ -16,8 +16,8 @@
     ;; it needs to reference to buffer-file-name to respect project settings
     :args `("format" "--stdin-filename" ,(or (buffer-file-name) input-file)))
   :hook
-  (python-mode-hook . ruff-format-on-save-mode)
-  ;; (python-ts-mode-hook . ruff-format-on-save-mode)
+  (python-mode . ruff-format-on-save-mode)
+  ;; (python-ts-mode . ruff-format-on-save-mode)
   :custom
   (python-indent-offset 4)
   (python-indent-guess-indent-offset nil)
@@ -51,7 +51,7 @@
   :init
   (nagy-same-window "^\\*Hy\\*$")
   :hook
-  (hy-mode-hook . lispy-mode))
+  (hy-mode . lispy-mode))
 
 
 (use-package hy-shell
