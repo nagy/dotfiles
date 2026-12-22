@@ -41,6 +41,12 @@ each section of type `file'."
         (t
          'show)))
 
+(use-package transient
+  :defer t
+  :custom
+  ;; (transient-show-popup 1.0)
+  (transient-show-popup nil)) ;; Show the transient buffer via `C-t'
+
 ;; NIX-EMACS-PACKAGE: magit
 (use-package magit
   :commands (magit-insert-worktrees)
@@ -170,6 +176,12 @@ each section of type `file'."
   ;; also catch files in nix store
   :mode "-gitconfig\\'"
   :defer t)
+
+;; NIX-EMACS-PACKAGE: gitoxide
+(use-package gitoxide
+  :after magit
+  :config
+  (gitoxide-magit-mode 1))
 
 (provide 'nagy-magit)
 ;;; nagy-magit.el ends here

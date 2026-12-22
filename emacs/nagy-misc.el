@@ -190,5 +190,19 @@ Returns the total execution time as a floating-point number."
 ;;       )
 ;; )
 
+;; NIX-EMACS-PACKAGE: list-mode
+(use-package list-mode
+  :defer t
+  :init
+  (nagy-same-window "^\\*list-demo\\*$")
+  (nagy-same-window "^\\*list-demo-showcase\\*$")
+  (nagy-same-window "^\\*list-detail "))
+
+;; NIX-EMACS-PACKAGE: git-bug
+(use-package git-bug
+  :defer t
+  :config)
+  ;; (add-hook 'magit-status-sections-hook #'git-bug-insert-status-bugs 100))
+
 (provide 'nagy-misc)
 ;;; nagy-misc.el ends here

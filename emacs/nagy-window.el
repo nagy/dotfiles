@@ -45,7 +45,7 @@
 ;; NIX-EMACS-PACKAGE: olivetti
 (use-package olivetti
   :custom
-  (olivetti-body-width 120)
+  (olivetti-body-width nil) ; or 90
   :general
   (:states 'normal
            "“" #'olivetti-expand

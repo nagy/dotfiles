@@ -105,5 +105,9 @@
 ;; (use-package banking
 ;;   :defer t)
 
+;; NIX-EMACS-PACKAGE: on-demand-scroll-bar
+(use-package on-demand-scroll-bar
+  :defer t)
+
 (provide 'nagy-misc2)
 ;;; nagy-misc.el ends here

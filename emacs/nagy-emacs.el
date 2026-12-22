@@ -192,6 +192,7 @@ windows when moving the mouse."
   ;; (help-at-pt-timer-delay 0)
   :custom
   ;; (fill-column 150)
+  (fill-column 90)
   (inhibit-startup-screen t)
   (use-short-answers t)
   (message-log-max t)
@@ -353,9 +354,9 @@ windows when moving the mouse."
   (:states 'normal :keymaps 'tabulated-list-mode-map
            "{" #'tabulated-list-narrow-current-column
            "}" #'tabulated-list-widen-current-column
-           "t" #'tabulated-list-sort
-           "i" #'previous-window-any-frame
-           "o" #'next-window-any-frame))
+           "t" #'tabulated-list-sort))
+;; "i" #'previous-window-any-frame
+;; "o" #'next-window-any-frame))
 
 (require 'calc)
 (require 'calc-units)
@@ -470,6 +471,12 @@ windows when moving the mouse."
 (rx-define sha1 (repeat 40 hex))
 (rx-define sha256 (repeat 64 hex))
 (rx-define sha512 (repeat 128 hex))
+(rx-define uuid
+  (seq (= 8 hex) "-"
+       (= 4 hex) "-"
+       (= 4 hex) "-"
+       (= 4 hex) "-"
+       (= 12 hex)))
 
 (defun sha256 (object &optional start end binary)
   "Return the SHA-256 (Secure Hash Algorithm) of an OBJECT.
@@ -730,6 +737,7 @@ string; otherwise return a 64-character string."
 (add-to-list 'browse-url-handlers '("^file:///.*\\.jpeg$" . my-browser-url-vv))
 (add-to-list 'browse-url-handlers '("^file:///.*\\.webp$" . my-browser-url-vv))
 (add-to-list 'browse-url-handlers '("^file:///.*\\.jxl$" . my-browser-url-vv))
+(add-to-list 'browse-url-handlers '("^file:///.*\\.pmtiles$" . my-browser-url-vv))
 
 ;; (require 'dash)
 (eval-and-compile

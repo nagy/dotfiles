@@ -3,6 +3,13 @@
 
 (require 'general)
 
+(eval-when-compile (require 'org))
+(declare-function org-fill-paragraph "org")
+(declare-function org-element-map "org-element")
+(declare-function org-element-parse-buffer "org-element")
+(declare-function org-element-property "org-element-ast")
+(declare-function org-element-type "org-element-ast")
+
 (set-face-attribute 'variable-pitch nil
                     :family "IBM Plex Sans"
                     :height 1.05)
@@ -277,6 +284,15 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   :bind
   ("H-M-m" . markdown-ts-mode))
 
+;; NIX-EMACS-PACKAGE: mdview
+(use-package mdview
+  :defer t
+  :custom
+  (mdview-initial-view 'view)
+  :bind
+  (:map markdown-ts-mode-map
+        ("C-c C-v" . mdview-toggle)))
+
 ;; (add-to-list 'major-mode-remap-alist '(markdown-mode . markdown-ts-mode))
 
 ;; Optional global A/B toggle:
@@ -424,7 +440,9 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
 
 ;; NIX-EMACS-PACKAGE: org-modern
 (use-package org-modern
-  :defer t)
+  :defer t
+  :hook
+  (org-mode . org-modern-mode))
 
 ;; NIX-EMACS-PACKAGE: page-break-lines
 (use-package page-break-lines
@@ -439,29 +457,29 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   :config
   (global-page-break-lines-mode 1))
 
-;; https://github.com/alberti42/pretty-tables.el
-;; One Nix package holds `pretty-tables', `pretty-tables-for-org' and
-;; `pretty-tables-for-markdown'.
-;; NIX-EMACS-PACKAGE: pretty-tables
-(use-package pretty-tables
-  :defer t
-  :custom
-  ;; Maximum table width.  Nil means `fill-column'.
-  (pretty-tables-width nil)
-  (pretty-tables-min-column-width 8)
-  (pretty-tables-stripe-rows t))
+;; ;; https://github.com/alberti42/pretty-tables.el
+;; ;; One Nix package holds `pretty-tables', `pretty-tables-for-org' and
+;; ;; `pretty-tables-for-markdown'.
+;; ;; NIX-EMACS-PACKAGE: pretty-tables
+;; (use-package pretty-tables
+;;   :defer t
+;;   :custom
+;;   ;; Maximum table width.  Nil means `fill-column'.
+;;   (pretty-tables-width nil)
+;;   (pretty-tables-min-column-width 8)
+;;   (pretty-tables-stripe-rows t))
 
-(use-package pretty-tables-for-org
-  :defer t
-  :commands (pretty-tables-for-org-mode)
-  :hook
-  (org-mode . pretty-tables-for-org-mode))
+;; (use-package pretty-tables-for-org
+;;   :defer t
+;;   :commands (pretty-tables-for-org-mode)
+;;   :hook
+;;   (org-mode . pretty-tables-for-org-mode))
 
-(use-package pretty-tables-for-markdown
-  :defer t
-  :commands (pretty-tables-for-markdown-mode)
-  :hook
-  (markdown-ts-mode . pretty-tables-for-markdown-mode))
+;; (use-package pretty-tables-for-markdown
+;;   :defer t
+;;   :commands (pretty-tables-for-markdown-mode)
+;;   :hook
+;;   (markdown-ts-mode . pretty-tables-for-markdown-mode))
 
 (provide 'nagy-org)
 ;;; nagy-org.el ends here

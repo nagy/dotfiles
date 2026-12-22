@@ -131,7 +131,7 @@ Return the total balance value, or nil on error."
          (prefix (if flake-p
                      '("agent" "nix" "shell" "." "-c" "nix" "develop" "--override-input" "nixpkgs" "nixpkgs" "-c")
                    '("agent")))
-         (command-args (append prefix '("pi") (and name (list "--name" name)))))
+         (command-args (append prefix '("pi-bun-aot") (and name (list "--name" name)))))
     (with-directory workdir
       (apply #'start-process "terminal" nil "alacritty"
              "--option" (format "font.size=%d" (/ (face-attribute 'default :height) 9))
@@ -146,6 +146,10 @@ Return the total balance value, or nil on error."
 
 ;; NIX-EMACS-PACKAGE: mcp
 (use-package mcp
+  :defer t)
+
+;; NIX-EMACS-PACKAGE: pictl
+(use-package pictl
   :defer t)
 
 (provide 'nagy-ai)
