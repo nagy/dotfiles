@@ -102,6 +102,16 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
         (remove-list-of-text-properties pos next '(nagy-org-keyword-align display))
         (setq pos (text-property-any next end 'nagy-org-keyword-align t))))))
 
+(defun nagy-org-fill-paragraphs ()
+  "Fill all paragraph elements in the current Org buffer."
+  (interactive)
+  (org-with-wide-buffer
+   (let ((paragraphs (org-element-map (org-element-parse-buffer)
+                        'paragraph #'identity)))
+     (dolist (el (nreverse paragraphs))
+       (goto-char (org-element-property :begin el))
+       (org-fill-paragraph)))))
+
 ;; NIX-EMACS-PACKAGE: org
 (use-package org
   :commands (find-file-org)
