@@ -101,6 +101,7 @@ so a hard error aborts EXWM start-up."
        `(flymake-note ((,c :underline unspecified :inherit nagy-intense-green)))
        `(line-number ((,c :foreground unspecified :background unspecified :inherit (parenthesis default))))
        `(line-number-current-line ((,c :foreground unspecified :background unspecified :inherit line-number)))
+       `(org-date ((,c :inherit default :foreground ,date-common)))
        `(nix-search-version ((,c :inherit marginalia-version)))
        `(nix-search-description ((,c :inherit marginalia-documentation)))
        `(nameless-face ((,c :inherit font-lock-comment-delimiter-face)))
