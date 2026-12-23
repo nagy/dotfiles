@@ -153,6 +153,9 @@
 
 (declare-function nix--process-string "nix" t)
 (declare-function nix-instantiate "nix-instantiate" t t)
+(declare-function nixos-build-derivation "nixos" (drv))
+(declare-function nixos-iets-instantiate "nixos-iets" (nix-file attribute &optional args))
+(declare-function nixos-iets-build-derivation "nixos-iets" (drv))
 (declare-function evil-global-set-key "evil")
 (declare-function dired-get-marked-files "dired")
 
@@ -236,7 +239,7 @@ Return the new store path."
     (message "Killed: %s" store-path)
     store-path))
 
-(defcustom nagy-nix-unpack-attribute "nur.repos.nagy.lib.unpackFile"
+(defcustom nagy-nix-unpack-attribute "nur.repos.nagy.lib.unpackFileRipunzip"
   "Nix attribute that unpacks one archive file.
 The attribute receives the archive file in the `src' argument."
   :group 'nix
@@ -251,14 +254,15 @@ Return the marked file in Dired, else the file name at point."
 
 (defun nagy-nix-build-derivation (drv)
   "Build DRV and return the first output store path."
-  (require 'nix)
-  (let* ((lines (process-lines nix-executable "build" "--no-link"
-                               "--print-out-paths" (concat drv "^*")))
-         (prefix (concat nix-store-dir "/"))
-         (outputs (seq-filter (lambda (line) (string-prefix-p prefix line))
-                              lines)))
-    (or (car outputs)
-        (user-error "No store path in the build output: %s" lines))))
+  (require 'nixos)
+  (nixos-build-derivation drv))
+
+(defun nagy-nix-unpack-file-read-args ()
+  "Read arguments for `nix-unpack' and `nix-unpack-iets'."
+  (let ((candidate (nagy-nix-unpack-file-at-point)))
+    (list (if (and candidate (file-exists-p candidate))
+              candidate
+            (read-file-name "Unpack file: " nil nil t)))))
 
 (defun nix-unpack (file)
   "Unpack FILE into the Nix store and return the output path.
@@ -266,16 +270,28 @@ FILE is an archive file such as a tarball or a zip file.  The
 store path of FILE goes to `nagy-nix-unpack-attribute'.
 
 When called interactively, visit the output path."
-  (interactive
-   (let ((candidate (nagy-nix-unpack-file-at-point)))
-     (list (if (and candidate (file-exists-p candidate))
-               candidate
-             (read-file-name "Unpack file: " nil nil t)))))
+  (interactive (nagy-nix-unpack-file-read-args))
   (require 'nix-instantiate)
   (let* ((src (nagy-nix-store-add file))
          (drv (nix-instantiate "<nixpkgs>" nagy-nix-unpack-attribute nil
                                `((src . ,src))))
          (out (nagy-nix-build-derivation drv)))
+    (when (called-interactively-p 'interactive)
+      (find-file out))
+    out))
+
+(defun nix-unpack-iets (file)
+  "Unpack FILE with iets and return the output path.
+FILE is an archive file such as a tarball or a zip file.  The
+store path of FILE goes to `nagy-nix-unpack-attribute'.
+
+When called interactively, visit the output path."
+  (interactive (nagy-nix-unpack-file-read-args))
+  (require 'nixos-iets)
+  (let* ((src (nagy-nix-store-add file))
+         (drv (nixos-iets-instantiate "<nixpkgs>" nagy-nix-unpack-attribute
+                                      `((src . ,src))))
+         (out (nixos-iets-build-derivation drv)))
     (when (called-interactively-p 'interactive)
       (find-file out))
     out))
