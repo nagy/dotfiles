@@ -1,8 +1,6 @@
 ;;; nagy-mode-line.el --- Mode line configuration -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") memoize tired buffer-url)
+;; Package-Requires: ((emacs "30.1") tired buffer-url)
 
-;; NIX-EMACS-PACKAGE: memoize
-(require 'memoize)
 (require 'buffer-url)
 
 ;;; Commentary:
@@ -56,10 +54,19 @@
 
 (declare-function tired-shorten-path "tired-core" (path))
 
+(defvar-local nagy-mode-line--default-directory-cache nil
+  "Cons of cached `default-directory' and its shortened form.")
+(put 'nagy-mode-line--default-directory-cache 'permanent-local t)
+
 (defun nagy-mode-line--default-directory-shorten (def-dir)
   "Return DEF-DIR shortened by the tired shorthand rules."
-  (abbreviate-file-name (tired-shorten-path (expand-file-name def-dir))))
-(memoize #'nagy-mode-line--default-directory-shorten)
+  (if (and nagy-mode-line--default-directory-cache
+           (equal (car nagy-mode-line--default-directory-cache) def-dir))
+      (cdr nagy-mode-line--default-directory-cache)
+    (let ((short (abbreviate-file-name
+                  (tired-shorten-path (expand-file-name def-dir)))))
+      (setq nagy-mode-line--default-directory-cache (cons def-dir short))
+      short)))
 
 (defvar nagy-mode-line-default-directory-format
   '(:eval (propertize (nagy-mode-line--default-directory-shorten default-directory)
