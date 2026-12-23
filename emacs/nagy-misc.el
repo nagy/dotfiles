@@ -204,5 +204,9 @@ Returns the total execution time as a floating-point number."
   :config)
   ;; (add-hook 'magit-status-sections-hook #'git-bug-insert-status-bugs 100))
 
+;; NIX-EMACS-PACKAGE: brush
+(use-package brush
+  :defer t)
+
 (provide 'nagy-misc)
 ;;; nagy-misc.el ends here

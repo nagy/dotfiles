@@ -111,7 +111,10 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
 
 (defun nagy-org-fill-paragraphs ()
   "Fill all paragraph elements in the current Org buffer."
+  (declare (modes org-mode))
   (interactive)
+  (unless (derived-mode-p 'org-mode)
+    (user-error "This command only works in Org mode"))
   (org-with-wide-buffer
    (let ((paragraphs (org-element-map (org-element-parse-buffer)
                         'paragraph #'identity)))
@@ -283,14 +286,16 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   :bind
   ("H-M-m" . markdown-ts-mode))
 
-;; NIX-EMACS-PACKAGE: mdview
-(use-package mdview
-  :defer t
-  :custom
-  (mdview-initial-view 'view)
-  :bind
-  (:map markdown-ts-mode-map
-        ("C-c C-v" . mdview-toggle)))
+;; does not work well with variable pitch mode
+;; ;; NIX-EMACS-PACKAGE: mdview
+;; (use-package mdview
+;;   :after markdown-ts-mode
+;;   :defer t
+;;   :custom
+;;   (mdview-initial-view 'view)
+;;   :bind
+;;   (:map markdown-ts-mode-map
+;;         ("C-c C-v" . mdview-toggle)))
 
 ;; (add-to-list 'major-mode-remap-alist '(markdown-mode . markdown-ts-mode))
 
