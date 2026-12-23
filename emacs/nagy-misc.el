@@ -196,7 +196,12 @@ Returns the total execution time as a floating-point number."
   :init
   (nagy-same-window "^\\*list-demo\\*$")
   (nagy-same-window "^\\*list-demo-showcase\\*$")
-  (nagy-same-window "^\\*list-detail "))
+  (nagy-same-window "^\\*list-detail ")
+  :general
+  (:states 'normal :keymaps 'list-mode-map
+           "ö" #'list-mode-prompt-focus)
+  (:states 'normal :keymaps 'list-mode-prompt-map
+           "ö" #'list-mode-prompt-submit))
 
 ;; NIX-EMACS-PACKAGE: git-bug
 (use-package git-bug
