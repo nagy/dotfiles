@@ -206,7 +206,9 @@ Returns the total execution time as a floating-point number."
 
 ;; NIX-EMACS-PACKAGE: brush
 (use-package brush
-  :defer t)
+  :defer t
+  :init
+  (nagy-same-window "^\\*brush-"))
 
 (provide 'nagy-misc)
 ;;; nagy-misc.el ends here

@@ -105,6 +105,8 @@
 
 ;; NIX-EMACS-PACKAGE: on-demand-scroll-bar
 (use-package on-demand-scroll-bar
+  ;; This unfortunately keeps flickering the scroll bar in Magit-status buffer
+  ;; while typing in a completely unrelated buffer
   :defer t)
 
 (provide 'nagy-misc2)
