@@ -1,5 +1,5 @@
 ;;; nagy-mode-line.el --- Mode line configuration -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") memoize nagy-list tired buffer-url)
+;; Package-Requires: ((emacs "30.1") memoize tired buffer-url)
 
 ;; NIX-EMACS-PACKAGE: memoize
 (require 'memoize)
@@ -7,10 +7,9 @@
 
 ;;; Commentary:
 
-;; Custom mode line.  The right block shows the nagy-list types, the file
-;; size and the buffer process.  Everything after
-;; `mode-line-format-right-align' renders flush with the right edge of
-;; the window.
+;; Custom mode line.  The right block shows the file size and the buffer
+;; process.  Everything after `mode-line-format-right-align' renders
+;; flush with the right edge of the window.
 ;;
 ;; `mode-line-buffer-identification' cannot carry the buffer name here,
 ;; because Dired overrides it.  The `%b' element in `mode-line-format'
@@ -27,14 +26,6 @@
 
 (put 'nagy-mode-line-buffer-url 'risky-local-variable t)
 
-(defun nagy-mode-line--list-item (glyph value)
-  "Return one nagy-list badge made of GLYPH and the type of VALUE.
-Each call allocates two propertized strings and one concatenation."
-  (let ((selected (mode-line-window-selected-p)))
-    (concat (propertize glyph 'face (if selected 'nagy-intense-cyan 'nagy-subtle-cyan))
-            (propertize (symbol-name (type-of value)) 'face (if selected 'nagy-subtle-cyan 'nagy-nuanced-cyan))
-            " ")))
-
 (defvar nagy-mode-line-position
   '((:eval (when display-line-numbers-mode
              (buffer-line-count-string))))
@@ -45,10 +36,6 @@ Each call allocates two propertized strings and one concatenation."
 (defvar nagy-mode-line-right
   '(""
     nagy-mode-line-buffer-url
-    (:eval (when (derived-mode-p 'nagy-list-mode)
-             (concat (nagy-mode-line--list-item "Ŧ" nagy-list--data)
-                     (nagy-mode-line--list-item "ŧ" (nagy-list--data-at-point)))))
-
     ;; File Size.  `buffer-file-name' non-nil renders the cadr form.
     ((buffer-file-name "%IB "))
     ;; Process
