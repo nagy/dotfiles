@@ -165,12 +165,9 @@ so a hard error aborts EXWM start-up."
   ("H-<f2>" . nagy-cycle-themes)
   :custom
   (modus-themes-bold-constructs t)
-  (modus-themes-slanted-constructs t) ; kursiv
+  (modus-themes-italic-constructs t) ; kursiv
   (modus-themes-mixed-fonts t)
   (modus-themes-variable-pitch-ui nil)
-  (modus-themes-completions '((matches . (background))
-                              (selection . (semibold accented intense))
-                              (popup . (accented))))
   (modus-themes-common-palette-overrides '((bg-mode-line-active bg-main)
                                            (bg-mode-line-inactive bg-inactive)
                                            (bg-region bg-blue-subtle)

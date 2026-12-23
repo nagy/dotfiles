@@ -50,9 +50,8 @@
       (fg-yellow-intense . "#e6db74") (fg-yellow-faint . "#9a560c")
       (fg-green-intense . "#a6e22e") (fg-green-faint . "#4b7413")
       (fg-org-code . "#ffb454") (fg-window-divider . "gray20"))
-    "Naysayer palette, mirroring the modus-themes color names used in
-nagy-modus-themes.el.  Kept complete for parity; not all entries are used
-directly.")
+    "Naysayer palette, using color names in the style of modus-themes.
+Self-contained; not all entries are used directly.")
 
   (defun nagy-load-naysayer-theme ()
     "Load and enable the naysayer theme.

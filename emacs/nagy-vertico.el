@@ -135,13 +135,13 @@
                    (?v "Variables" font-lock-variable-name-face)))
           (magit-status-mode
            :toplevel "Staged changes"
-           :types ((?s "Unstaged changes" modus-themes-diff-removed)
-                   (?s "Staged changes" modus-themes-diff-added)
+           :types ((?u "Unstaged changes" diff-removed)
+                   (?s "Staged changes" diff-added)
                    (?S "Stashes" font-lock-function-name-face)
-                   (?c "Recent commits" modus-themes-diff-removed)))
+                   (?c "Recent commits" diff-removed)))
           (magit-refs-mode
            :toplevel "Branches"
-           :types ((?b "Branches" modus-themes-diff-added)
+           :types ((?b "Branches" diff-added)
                    (?t "Tags" font-lock-function-name-face))))))
 
 ;; NIX-EMACS-PACKAGE: orderless
