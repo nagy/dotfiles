@@ -314,7 +314,7 @@ When called interactively, visit the output path."
 (with-eval-after-load 'evil
   (evil-global-set-key 'motion (kbd "○ a") #'nix-store-add-file)
   (evil-global-set-key 'motion (kbd "○ y") #'nix-store-yank-file)
-  (evil-global-set-key 'motion (kbd "○ u") #'nix-unpack))
+  (evil-global-set-key 'motion (kbd "○ u") #'nix-unpack-iets))
 
 (provide 'nagy-nix)
 ;;; nagy-nix.el ends here
