@@ -213,5 +213,25 @@ Do not override GIT_AUTHOR_DATE or GIT_COMMITTER_DATE when already set."
 (advice-add 'magit-process-environment
             :around #'nagy-magit--round-commit-date)
 
+(defun nagy-magit-commit-update ()
+  "Commit staged changes with the message \"Update\"."
+  (interactive)
+  (magit-commit-create '("-m" "Update")))
+
+(defun nagy-magit-commit-fix ()
+  "Commit staged changes with the message \"Fix\"."
+  (interactive)
+  (magit-commit-create '("-m" "Fix")))
+
+(defun nagy-magit-commit-wip ()
+  "Commit staged changes with the message \"WIP\"."
+  (interactive)
+  (magit-commit-create '("-m" "WIP")))
+
+(defun nagy-magit-commit-init ()
+  "Commit staged changes with the message \"Init\"."
+  (interactive)
+  (magit-commit-create '("-m" "Init")))
+
 (provide 'nagy-magit)
 ;;; nagy-magit.el ends here
