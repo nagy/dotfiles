@@ -44,8 +44,6 @@
   (treesit-fold-line-count-show t)
   ;; (treesit-fold-summary-show t)
   :config
-  (add-hook 'rustic-mode-hook #'treesit-fold-mode)
-  (add-hook 'rustic-mode-hook (lambda () (treesit-parser-create 'rust)))
   (add-hook 'emacs-lisp-mode-hook #'treesit-fold-mode)
   (add-hook 'emacs-lisp-mode-hook (lambda () (treesit-parser-create 'elisp)))
   (add-hook 'typescript-mode-hook #'treesit-fold-mode)
