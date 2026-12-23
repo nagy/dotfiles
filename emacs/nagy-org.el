@@ -248,7 +248,10 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
         ([remap save-kill-buffer] . org-edit-src-exit)
         ([remap kill-this-buffer] . org-edit-src-abort)
         ([remap nagy-kill-this-buffer] . org-edit-src-abort)
-        ("H-s-e" . org-babel-tangle)))
+        ("H-s-e" . org-babel-tangle))
+  :config
+  (add-to-list 'org-src-lang-modes '("json" . json-ts))
+  (add-to-list 'org-src-lang-modes '("rust" . rust-ts)))
 
 ;; (use-package ox
 ;;   :defer t
