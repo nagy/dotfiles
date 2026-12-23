@@ -1,5 +1,5 @@
 ;;; nagy-mode-line.el --- Mode line configuration -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") memoize nagy-list nerd-icons tired buffer-url)
+;; Package-Requires: ((emacs "30.1") memoize nagy-list tired buffer-url)
 
 ;; NIX-EMACS-PACKAGE: memoize
 (require 'memoize)
@@ -7,84 +7,16 @@
 
 ;;; Commentary:
 
-;; Custom mode line.  The right block shows the JSON value at the buffer
-;; start and at point, the nagy-list types, the file size and the buffer
-;; process.  Everything after `mode-line-format-right-align' renders
-;; flush with the right edge of the window.
+;; Custom mode line.  The right block shows the nagy-list types, the file
+;; size and the buffer process.  Everything after
+;; `mode-line-format-right-align' renders flush with the right edge of
+;; the window.
 ;;
 ;; `mode-line-buffer-identification' cannot carry the buffer name here,
 ;; because Dired overrides it.  The `%b' element in `mode-line-format'
 ;; does that job instead.
 
 ;;; Code:
-
-(defvar-local nagy-mode-line--jsvar nil
-  "Short description of the JSON value at `point-min', or nil.")
-
-(defvar-local nagy-mode-line--jsvar-point nil
-  "Short description of the JSON value at point, or nil.")
-
-(defvar-local nagy-mode-line--jsvar-timer nil
-  "Pending badge refresh timer of this buffer, or nil.")
-
-(defvar-local nagy-mode-line--jsvar-seen-point nil
-  "Point position of the last refresh attempt, or nil.")
-
-(defun nagy-mode-line--jsvar-calc (&optional position)
-  "Return a short description of the JSON value at POSITION.
-POSITION defaults to point.  Return nil when this buffer does not
-hold small enough valid JSON."
-  (when (and (derived-mode-p 'js-json-mode)
-             large-file-warning-threshold
-             (< (buffer-size) large-file-warning-threshold))
-    (when-let* ((it (ignore-errors
-                      (save-excursion
-                        (goto-char (or position (point)))
-                        (json-parse-buffer)))))
-      (pcase (type-of it)
-        ('string (format "S%d" (length it)))
-        ('hash-table (format "H%d" (hash-table-count it)))
-        ('integer (format "N%d" it))
-        ('float (format "F%f" it))
-        ('symbol (format "%S" it))
-        ('vector (format "A%d" (length it)))
-        ('cons (format "L%d" (length it)))
-        (_ (format "%S" it))))))
-
-(defun nagy-mode-line--jsvar-refresh ()
-  "Recompute both JSON badges of the current buffer."
-  (setq nagy-mode-line--jsvar-seen-point (point)
-        nagy-mode-line--jsvar (when-let* ((it (nagy-mode-line--jsvar-calc (point-min))))
-                                (propertize it 'face 'nerd-icons-lsilver))
-        nagy-mode-line--jsvar-point (when-let* ((it (nagy-mode-line--jsvar-calc)))
-                                      (propertize it 'face 'button)))
-  (force-mode-line-update))
-
-(defun nagy-mode-line--jsvar-schedule (&rest _)
-  "Refresh the JSON badges of this buffer after the next editing pause."
-  (when (timerp nagy-mode-line--jsvar-timer)
-    (cancel-timer nagy-mode-line--jsvar-timer))
-  (let ((buffer (current-buffer)))
-    (setq nagy-mode-line--jsvar-timer
-          (run-with-timer 0.3 nil
-                          (lambda ()
-                            (when (buffer-live-p buffer)
-                              (with-current-buffer buffer
-                                (setq nagy-mode-line--jsvar-timer nil)
-                                (nagy-mode-line--jsvar-refresh))))))))
-
-(defun nagy-mode-line--jsvar-watch-point ()
-  "Schedule a badge refresh after point moved."
-  (unless (eq (point) nagy-mode-line--jsvar-seen-point)
-    (nagy-mode-line--jsvar-schedule)))
-
-(defun nagy-mode-line--jsvar-init ()
-  "Set up the JSON badges of the current buffer."
-  (nagy-mode-line--jsvar-refresh)
-  (add-hook 'after-change-functions #'nagy-mode-line--jsvar-schedule nil t)
-  (add-hook 'post-command-hook #'nagy-mode-line--jsvar-watch-point nil t))
-
-(add-hook 'js-json-mode-hook #'nagy-mode-line--jsvar-init)
 
 (defvar nagy-mode-line-buffer-url
   '((:eval (when-let* ((url (buffer-url-get)))
@@ -117,8 +49,6 @@ Each call allocates two propertized strings and one concatenation."
              (concat (nagy-mode-line--list-item "Ŧ" nagy-list--data)
                      (nagy-mode-line--list-item "ŧ" (nagy-list--data-at-point)))))
 
-    (nagy-mode-line--jsvar (:eval (format "%s " nagy-mode-line--jsvar)))
-    (nagy-mode-line--jsvar-point (:eval (format "%s " nagy-mode-line--jsvar-point)))
     ;; File Size.  `buffer-file-name' non-nil renders the cadr form.
     ((buffer-file-name "%IB "))
     ;; Process
