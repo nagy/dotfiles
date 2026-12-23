@@ -111,6 +111,7 @@ Return the total balance value, or nil on error."
 
 (declare-function project-current "project")
 (declare-function project-root "project")
+(declare-function nixos-nixpkgs-path "nixos" ())
 (require 'vc-git)
 (defvar terminal-number) ;; from nagy-exwm.el
 (defun start-ai-agent (arg)
@@ -129,7 +130,12 @@ Return the total balance value, or nil on error."
                         (if name (concat ": " name) "")))
          (flake-p (with-directory workdir (file-exists-p "flake.nix")))
          (prefix (if flake-p
-                     '("agent" "nix" "shell" "." "-c" "nix" "develop" "--override-input" "nixpkgs" "nixpkgs" "-c")
+                     `("agent" "nix" "shell" "." "-c"
+                       "nix" "develop"
+                       "--override-input" "nixpkgs"
+                       ,(or (progn (require 'nixos) (nixos-nixpkgs-path))
+                            (user-error "Cannot resolve <nixpkgs>"))
+                       "-c")
                    '("agent")))
          (command-args (append prefix '("pi-bun-aot") (and name (list "--name" name)))))
     (with-directory workdir
