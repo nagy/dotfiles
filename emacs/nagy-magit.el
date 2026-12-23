@@ -233,5 +233,11 @@ Do not override GIT_AUTHOR_DATE or GIT_COMMITTER_DATE when already set."
   (interactive)
   (magit-commit-create '("-m" "Init")))
 
+(defun nagy-magit-worktree-prune ()
+  "Prune stale git worktrees and report the output."
+  (interactive)
+  (message "Worktree prune: %s"
+           (shell-command-to-string "git worktree prune --verbose")))
+
 (provide 'nagy-magit)
 ;;; nagy-magit.el ends here
