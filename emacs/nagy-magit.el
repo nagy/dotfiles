@@ -182,5 +182,36 @@ each section of type `file'."
   (require 'gitoxide-magit)
   (gitoxide-magit-mode 1))
 
+;; Round commit dates to 15-minute steps.
+(defun nagy-magit--rounded-date ()
+  "Return the current local time rounded down to 15 minutes."
+  (let* ((now (decode-time))
+         (minute (* 15 (/ (decoded-time-minute now) 15))))
+    (format "%04d-%02d-%02d %02d:%02d"
+            (decoded-time-year now)
+            (decoded-time-month now)
+            (decoded-time-day now)
+            (decoded-time-hour now)
+            minute)))
+
+(defun nagy-magit--round-commit-date (orig-fn &rest args)
+  "Add rounded commit dates to the environment returned by ORIG-FN.
+Do not override GIT_AUTHOR_DATE or GIT_COMMITTER_DATE when already set."
+  (let ((environment (apply orig-fn args))
+        (date (nagy-magit--rounded-date)))
+    (append
+     (seq-keep
+      (lambda (variable)
+        (let ((prefix (concat variable "=")))
+          (unless (seq-some (lambda (entry)
+                              (string-prefix-p prefix entry))
+                            environment)
+            (concat prefix date))))
+      '("GIT_AUTHOR_DATE" "GIT_COMMITTER_DATE"))
+     environment)))
+
+(advice-add 'magit-process-environment
+            :around #'nagy-magit--round-commit-date)
+
 (provide 'nagy-magit)
 ;;; nagy-magit.el ends here
