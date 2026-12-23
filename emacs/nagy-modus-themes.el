@@ -81,9 +81,6 @@ so a hard error aborts EXWM start-up."
       (custom-theme-set-faces
        (modus-themes-get-current-theme)
        ;; `(default ((,c :height 100)))
-       `(org-block ((,c :background unspecified)))
-       `(org-block-begin-line ((,c :background unspecified)))
-       `(org-block-end-line ((,c :background unspecified)))
        `(treesit-fold-replacement-face ((,c :box unspecified)))
        `(treesit-fold-replacement-mouse-face ((,c :box unspecified)))
        `(parinfer-rust-dim-parens ((,c :foreground unspecified :inherit (parenthesis))))
@@ -169,7 +166,6 @@ so a hard error aborts EXWM start-up."
   :custom
   (modus-themes-bold-constructs t)
   (modus-themes-slanted-constructs t) ; kursiv
-  ;; (modus-themes-org-blocks 'tinted-background)
   (modus-themes-mixed-fonts t)
   (modus-themes-variable-pitch-ui nil)
   (modus-themes-completions '((matches . (background))
