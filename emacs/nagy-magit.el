@@ -178,8 +178,8 @@ each section of type `file'."
 
 ;; NIX-EMACS-PACKAGE: gitoxide
 (use-package gitoxide
-  :after magit
   :config
+  (require 'gitoxide-magit)
   (gitoxide-magit-mode 1))
 
 (provide 'nagy-magit)
