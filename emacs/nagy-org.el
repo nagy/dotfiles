@@ -4,6 +4,7 @@
 (require 'general)
 
 (eval-when-compile (require 'org))
+(eval-when-compile (require 'org-indent))
 (declare-function org-fill-paragraph "org")
 (declare-function org-element-map "org-element")
 (declare-function org-element-parse-buffer "org-element")
@@ -33,6 +34,14 @@
 
 (defvar-local nagy-org--keyword-align-width-cache nil)
 (defvar-local nagy-org--keyword-align-target '(0))
+
+(defun nagy-org--indent-lists-only ()
+  (setq-local org-indent--text-line-prefixes
+              (make-vector org-indent--deepest-level ""))
+  (setq-local org-indent--heading-line-prefixes
+              (make-vector org-indent--deepest-level ""))
+  (setq-local org-indent--inlinetask-line-prefixes
+              (make-vector org-indent--deepest-level "")))
 
 (defun nagy-org--keyword-align-env-key ()
   "Return font and face state affecting keyword alignment."
@@ -132,6 +141,7 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   (org-confirm-babel-evaluate nil)
   (org-tags-column -77)
   (org-startup-indented nil)
+  (org-indent-mode-turns-on-hiding-stars nil)
   ;; (org-src-preserve-indentation nil)
   (org-edit-src-content-indentation 0)
   (org-modules nil)
@@ -153,6 +163,7 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
    '(("^\\(?:[ \t]*\\(?:[-+]\\|[0-9]+[.)]\\)[ \t]+\\|[ \t]+\\*[ \t]+\\|[ \t]+\\)"
       0 'fixed-pitch prepend)))
   (advice-add 'org-unfontify-region :before #'nagy-org--unfontify-keyword-align)
+  (add-hook 'org-indent-mode-hook #'nagy-org--indent-lists-only)
   ;; Align #+keyword: values to the widest keyword prefix in the buffer.
   (font-lock-add-keywords
    'org-mode
@@ -251,7 +262,8 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
         ("H-s-e" . org-babel-tangle))
   :config
   (add-to-list 'org-src-lang-modes '("json" . json-ts))
-  (add-to-list 'org-src-lang-modes '("rust" . rust-ts)))
+  (add-to-list 'org-src-lang-modes '("rust" . rust-ts))
+  (add-to-list 'org-src-lang-modes '("nix" . nix-ts)))
 
 ;; (use-package ox
 ;;   :defer t
