@@ -3,13 +3,27 @@
 
 (require 'general)
 (require 'eieio)
-(eval-when-compile (require 'magit-section))
+(eval-when-compile
+  (require 'magit-section)
+  (defvar magit-no-confirm))
 (declare-function magit-add-section-hook "magit-section")
 (declare-function magit-branch-at-point "magit-git")
+(declare-function magit-branch-delete "magit-branch" (branches &optional force))
+(declare-function magit-commit-at-point "magit-git")
+(declare-function magit-current-section "magit-section")
+(declare-function magit-delete-shelved-branch "magit-log" (branch))
 (declare-function magit-delete-thing "magit-mode")
+(declare-function magit-log-other "magit-log" (revs &optional args files))
+(declare-function magit-region-values "magit-section" (&optional condition multiple))
 (declare-function magit-remote-at-point "magit-git")
+(declare-function magit-remote-remove "magit-remote" (remote))
+(declare-function magit-section-match-1 "magit-section" (condition section))
+(declare-function magit-section-value-if "magit-section" (condition &optional section))
 (declare-function magit-stash-at-point "magit-git")
+(declare-function magit-stash-clear "magit-stash" (ref))
+(declare-function magit-stash-drop "magit-stash" (stash))
 (declare-function magit-tag-at-point "magit-git")
+(declare-function magit-tag-delete "magit-tag" (tags))
 (declare-function magit-worktree-delete "magit-worktree" (worktree))
 
 ;; File sections that start collapsed in commit (`magit-revision-mode') buffers.
@@ -53,6 +67,61 @@ each section of type `file'."
   ;; (transient-show-popup 1.0)
   (transient-show-popup nil)) ;; Show the transient buffer via `C-t'
 
+(defun nagy-magit--thing-values (condition at-point)
+  "Return selected values matching CONDITION, or the value from AT-POINT."
+  (or (magit-region-values condition)
+      (when-let* ((value (funcall at-point)))
+        (list value))
+      (user-error "Nothing to delete at point")))
+
+(defun nagy-magit-delete-thing ()
+  "Delete the thing at point, or all things in the active region.
+Do not ask for confirmation.  Branches are deleted with force."
+  (interactive)
+  (let ((magit-no-confirm t))
+    (with-suppressed-warnings ((interactive-only magit-branch-delete))
+      (magit-section-case
+        (branch
+         (magit-branch-delete
+          (nagy-magit--thing-values 'branch #'magit-branch-at-point)
+          t))
+        (tag
+         (magit-tag-delete
+          (nagy-magit--thing-values 'tag #'magit-tag-at-point)))
+        (stash
+         (magit-stash-drop
+          (nagy-magit--thing-values 'stash #'magit-stash-at-point)))
+        (stashes
+         (magit-stash-clear (or (oref it value) "refs/stash")))
+        (worktree
+         (dolist (worktree (nagy-magit--thing-values
+                            'worktree
+                            (lambda () (magit-section-value-if 'worktree))))
+           (magit-worktree-delete worktree)))
+        (remote
+         (dolist (remote (nagy-magit--thing-values
+                          'remote #'magit-remote-at-point))
+           (magit-remote-remove remote)))
+        (shelved-branch
+         (dolist (branch (nagy-magit--thing-values
+                          'shelved-branch
+                          (lambda () (magit-section-value-if 'shelved-branch))))
+           (magit-delete-shelved-branch branch)))
+        (t
+         (if-let* ((branch (magit-branch-at-point)))
+             (magit-branch-delete (list branch) t)
+           (call-interactively
+            (or (command-remapping 'magit-delete-thing)
+                #'magit-delete-thing))))))))
+
+(defun nagy-magit-log-commit-at-point ()
+  "Show log for the branch, tag, or commit at point."
+  (interactive)
+  (let ((ref (or (magit-branch-at-point)
+                 (magit-tag-at-point)
+                 (magit-commit-at-point))))
+    (magit-log-other (list ref) '("--graph" "-n256" "--decorate"))))
+
 ;; NIX-EMACS-PACKAGE: magit
 (use-package magit
   :commands (magit-insert-worktrees)
@@ -95,9 +164,13 @@ each section of type `file'."
   (:map magit-mode-map
         ;; ("H-b" . nagy-browse-url-of-buffer)
         ;; ("C-l" . magit-log-all-branches)
+        ("H-d" . nagy-magit-delete-thing)
+        ("H-l" . nagy-magit-log-commit-at-point)
         ("H-L" . magit-log-all-branches)
         ("H-<" . magit-process-buffer)
-        ("H-c" . magit-commit-create))
+        ("H-c" . magit-commit-create)
+        ("M-l" . magit-toggle-buffer-lock)
+        ("M-↓" . magit-fetch-all-prune))
   (:map dired-mode-map
         ;; ("C-l" . magit-log-all-branches)
         ("H-l" . magit-log-current)
@@ -244,53 +317,6 @@ Do not override GIT_AUTHOR_DATE or GIT_COMMITTER_DATE when already set."
   (interactive)
   (message "Worktree prune: %s"
            (shell-command-to-string "git worktree prune --verbose")))
-
-(defun nagy-magit--thing-values (condition at-point)
-  "Return selected values matching CONDITION, or the value from AT-POINT."
-  (or (magit-region-values condition)
-      (when-let* ((value (funcall at-point)))
-        (list value))
-      (user-error "Nothing to delete at point")))
-
-(defun nagy-magit-delete-thing ()
-  "Delete the thing at point, or all things in the active region.
-Do not ask for confirmation.  Branches are deleted with force."
-  (interactive)
-  (let ((magit-no-confirm t))
-    (with-suppressed-warnings ((interactive-only magit-branch-delete))
-      (magit-section-case
-        (branch
-         (magit-branch-delete
-          (nagy-magit--thing-values 'branch #'magit-branch-at-point)
-          t))
-        (tag
-         (magit-tag-delete
-          (nagy-magit--thing-values 'tag #'magit-tag-at-point)))
-        (stash
-         (magit-stash-drop
-          (nagy-magit--thing-values 'stash #'magit-stash-at-point)))
-        (stashes
-         (magit-stash-clear (or (oref it value) "refs/stash")))
-        (worktree
-         (dolist (worktree (nagy-magit--thing-values
-                            'worktree
-                            (lambda () (magit-section-value-if 'worktree))))
-           (magit-worktree-delete worktree)))
-        (remote
-         (dolist (remote (nagy-magit--thing-values
-                          'remote #'magit-remote-at-point))
-           (magit-remote-remove remote)))
-        (shelved-branch
-         (dolist (branch (nagy-magit--thing-values
-                          'shelved-branch
-                          (lambda () (magit-section-value-if 'shelved-branch))))
-           (magit-delete-shelved-branch branch)))
-        (t
-         (if-let* ((branch (magit-branch-at-point)))
-             (magit-branch-delete (list branch) t)
-           (call-interactively
-            (or (command-remapping 'magit-delete-thing)
-                #'magit-delete-thing))))))))
 
 (provide 'nagy-magit)
 ;;; nagy-magit.el ends here
