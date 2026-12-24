@@ -31,12 +31,10 @@
 //! ```
 //!
 //! Public share links can be fetched without a browser. The share page itself
-//! can return a payload-free shell, so fetch the data route and pipe it in:
+//! can return a payload-free shell and the `.data` route can return an empty
+//! route stub, so fetch the backend share API and pipe it in:
 //!
 //! ```text
-//! curl -sSL -A 'Mozilla/5.0' \
-//!   https://chatgpt.com/share/<share-id>.data | chat2md > chat.md
-//! # Fallback when the data route yields nothing:
 //! curl -sSL -A 'Mozilla/5.0' \
 //!   https://chatgpt.com/backend-api/share/<share-id> | chat2md > chat.md
 //! ```
@@ -335,6 +333,8 @@ fn octane_conversation(doc: &str, citations: bool) -> Option<Conversation> {
         title: conv
             .get("title")
             .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|title| !title.is_empty())
             .map(str::to_string),
         create_time: conv
             .get("sharedContent")
@@ -382,11 +382,12 @@ fn octane_sources(msg: &Value) -> Vec<Source> {
 /// A ChatGPT share-data body: the plain conversation JSON object, or the
 /// React-Router pointer array, with no HTML wrapper at all.
 ///
-/// `chatgpt.com/share/<id>.data` returns the array, and
-/// `chatgpt.com/backend-api/share/<id>` returns the object. Both hold raw
-/// markdown, so the result is [`Fidelity::Exact`]. The body must name a
-/// conversation (`mapping` or `linear_conversation`), so a stray JSON document
-/// does not hijack detection from the HTML extractors.
+/// `chatgpt.com/backend-api/share/<id>` returns the object; the `.data` route
+/// used to return the pointer array, but now often serves an empty route stub.
+/// Real bodies in either shape hold raw markdown, so the result is
+/// [`Fidelity::Exact`]. The body must name a conversation (`mapping` or
+/// `linear_conversation`), so a stray JSON document does not hijack detection
+/// from the HTML extractors.
 fn share_data(doc: &str) -> Option<&str> {
     let body = doc.trim_start();
     if !(body.starts_with('{') || body.starts_with('[')) {
@@ -580,6 +581,8 @@ fn conversation_from_data(data: &Value, messages: Vec<Message>) -> Conversation 
         title: data
             .get("title")
             .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|title| !title.is_empty())
             .map(str::to_string),
         create_time: data
             .get("create_time")
@@ -642,6 +645,12 @@ fn messages_from_data(data: &Value, citations: bool) -> Vec<Message> {
         let Some(msg) = node.get("message").filter(|m| m.is_object()) else {
             continue;
         };
+        if let Some(metadata) = msg.get("metadata") {
+            let flagged = |key: &str| metadata.get(key).and_then(Value::as_bool) == Some(true);
+            if flagged("is_visually_hidden_from_conversation") || flagged("is_message_fragment") {
+                continue;
+            }
+        }
         let Some(role) = msg
             .get("author")
             .and_then(|a| a.get("role"))
