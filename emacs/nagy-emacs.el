@@ -927,7 +927,7 @@ Optionally use BUFFER as the buffer to iterate. Otherwise use current buffer."
     (pcase major-mode
       ('emacs-lisp-mode
        (narrow-to-defun))
-      ((or 'nix-mode)
+      ((or 'nix-ts-mode 'nix-mode)
        (-let (((beg . end) (save-mark-and-excursion
                              (mark-paragraph)
                              (cons (point) (mark)))))

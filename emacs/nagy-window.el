@@ -76,7 +76,7 @@
         '((prog-mode . defun)
           (markdown-ts-mode . paragraph)
           (elpher-mode . paragraph)
-          (nix-mode . paragraph)
+          (nix-ts-mode . paragraph)
           (text-mode . sentence)))
   ;; The depth-zero entry of point with every row that it
   ;; prints below itself, however deep the cursor sits.

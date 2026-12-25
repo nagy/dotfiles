@@ -2,6 +2,7 @@
 ;; Package-Requires: ((emacs "30.1") reformatter nagy-use-package)
 
 (require 'general)
+(require 'treesit)
 
 ;;;###autoload (autoload 'nixfmt-buffer "nagy-nix" nil t)
 ;;;###autoload (autoload 'nixfmt-region "nagy-nix" nil t)
@@ -19,29 +20,24 @@
   :custom
   (nix-repl-executable-args
    '("repl" "--expr" "with import <nixpkgs> {}; builtins // lib // pkgs // pkgs.nur.repos.nagy.lib"))
-  :defer t
-  ;; :hook
-  ;; (nix-mode . eglot-ensure)
-  :hook
-  (nix-mode . nixfmt-on-save-mode)
-  :general
-  (:states 'normal :keymaps 'nix-mode-map
-           "⊢" #'nixfmt-buffer)
-  ;; :bind
-  ;; (:map nix-mode-map
-  ;;       ("C-⊢" . nixfmt-buffer))
-  ;; :general
-  ;; (:states 'normal :keymaps 'nix-mode-map
-  ;;          "⊢" #'nixfmt-buffer)
-  :bind
-  ("H-M-n" . nix-mode))
+  :defer t)
 
 ;; NIX-EMACS-PACKAGE: nix-ts-mode
 (use-package nix-ts-mode
-  :defer t)
-;; :config
-;; (setq treesit-font-lock-level 4)
-;; (add-to-list 'major-mode-remap-alist '(nix-mode . nix-ts-mode))
+  :defer t
+  ;; :hook
+  ;; (nix-ts-mode . eglot-ensure)
+  :hook
+  (nix-ts-mode . nixfmt-on-save-mode)
+  (nix-ts-mode . nagy-treesit-flymake-setup)
+  :general
+  (:states 'normal :keymaps 'nix-ts-mode-map
+           "⊢" #'nixfmt-buffer)
+  :bind
+  ("H-M-n" . nix-ts-mode))
+
+(add-to-list 'major-mode-remap-alist '(nix-mode . nix-ts-mode))
+(setopt treesit-font-lock-level '((nix-ts-mode . 4)))
 
 (define-auto-insert
   '("\\.nix\\'" . "Nix skeleton")
@@ -146,8 +142,6 @@
            [remap evil-ret] #'nixos-browse-options-visit)
   (:states 'normal :keymaps 'nixos-browse-flakes-mode-map
            [remap evil-ret] #'nixos-browse-flakes-visit))
-
-;; (add-to-list 'major-mode-remap-alist '(nix-mode . nix-ts-mode))
 
 ;;; Nix store
 
