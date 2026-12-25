@@ -1,6 +1,7 @@
 ;;; nagy.el --- -*- lexical-binding: t; -*-
 
 (require 'nagy-ai nil (not init-file-debug))
+(require 'nagy-blood nil (not init-file-debug))
 (require 'nagy-common-lisp nil (not init-file-debug))
 (require 'nagy-completion nil (not init-file-debug))
 (require 'nagy-dap nil (not init-file-debug))
