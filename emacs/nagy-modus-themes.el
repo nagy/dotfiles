@@ -224,8 +224,9 @@ so a hard error aborts EXWM start-up."
   (add-to-list 'paren-face-modes 'java-mode)
   (add-to-list 'paren-face-modes 'yaml-mode)
   (add-to-list 'paren-face-modes 'hcl-mode)
-  (add-to-list 'paren-face-modes 'go-mode)
-  (add-to-list 'paren-face-modes 'go-dot-mod-mode)
+  (add-to-list 'paren-face-modes 'go-ts-mode)
+  (add-to-list 'paren-face-modes 'go-mod-ts-mode)
+  (add-to-list 'paren-face-modes 'go-work-ts-mode)
   (add-to-list 'paren-face-modes 'lua-mode)
   (add-to-list 'paren-face-modes 'fennel-mode)
   ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy--fix-paren-face 100) ;; needs to be at the end

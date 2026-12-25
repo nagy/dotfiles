@@ -4,6 +4,10 @@
 
 (use-package go-ts-mode
   :defer t
+  :hook
+  (go-ts-mode . nagy-treesit-flymake-setup)
+  (go-mod-ts-mode . nagy-treesit-flymake-setup)
+  (go-work-ts-mode . nagy-treesit-flymake-setup)
   :bind
   ("H-M-g" . go-ts-mode))
 
