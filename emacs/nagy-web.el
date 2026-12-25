@@ -14,19 +14,19 @@
 ;;   ;;               '(:deno (:enable t :lint t :unstable t))))
 ;; )
 
-(use-package js
+(use-package json-ts-mode
   :preface
   (reformatter-define jq-format
     :group 'js
     :program "jq")
   :bind
-  ("H-M-j" . js-json-mode)
-  (:map js-json-mode-map
+  ("H-M-j" . json-ts-mode)
+  (:map json-ts-mode-map
         ("C-⊢" . jq-format-buffer))
   :hook
-  (js-json-mode . jq-format-on-save-mode)
+  (json-ts-mode . jq-format-on-save-mode)
   :general
-  (:states 'normal :keymaps 'js-json-mode-map
+  (:states 'normal :keymaps 'json-ts-mode-map
            "⊢" #'jq-format-buffer))
 
 ;; NIX-EMACS-PACKAGE: wat-mode

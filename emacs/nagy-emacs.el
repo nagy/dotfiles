@@ -673,7 +673,7 @@ string; otherwise return a 64-character string."
         (insert kill)
         (goto-char (point-min))
         (cond
-         (is-json (js-json-mode)) ;; (jq-format-buffer)
+         (is-json (json-ts-mode)) ;; (jq-format-buffer)
 
          (t (text-mode)))))))
 (keymap-global-set "C-M-s-SPC" #'buffer-new-of-kill)

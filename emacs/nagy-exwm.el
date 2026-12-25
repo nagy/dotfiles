@@ -398,7 +398,7 @@ aka xcompose is not properly initialized in the first frame."
      ((string-prefix-p "(defun" (buffer-string))
       (emacs-lisp-mode))
      ((ignore-errors (json-parse-buffer))
-      (js-json-mode)))))
+      (json-ts-mode)))))
 
 (keymap-global-set "s-7" #'buffer-from-clipboard)
 

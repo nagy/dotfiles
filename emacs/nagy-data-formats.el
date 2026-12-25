@@ -2,26 +2,67 @@
 ;; Package-Requires: ((emacs "30.1") reformatter nagy-use-package)
 
 (require 'general)
+(require 'treesit)
 
 ;; * JSON
 
-;; ;; NIX-EMACS-PACKAGE: json-ts-mode
-;; (use-package json-ts-mode
-;;   :defer t
-;;   )
+(add-to-list 'major-mode-remap-alist '(js-json-mode . json-ts-mode))
 
-;; (add-to-list 'major-mode-remap-alist '(js-json-mode . json-ts-mode))
+(defun nagy-json-ts--diagnostic-region (beg end)
+  "Return a non-empty region to highlight a JSON syntax error.
+BEG and END delimit the error node; zero-width missing nodes are
+widened to an adjacent visible character."
+  (if (< beg end)
+      (cons beg (min end (+ beg 200)))
+    (save-excursion
+      (goto-char beg)
+      (skip-chars-forward " \t\n")
+      (if (< (point) (point-max))
+          (cons (point) (1+ (point)))
+        (goto-char (point-max))
+        (skip-chars-backward " \t\n")
+        (cons (max (point-min) (1- (point))) (point))))))
 
-;; (defun my-json-ts-extra-highlights ()
-;;   "Fügt explizite Fehler-Hervorhebung für Tree-sitter JSON hinzu."
-;;   (setq-local treesit-font-lock-settings
-;;               (append treesit-font-lock-settings
-;;                       (treesit-font-lock-rules
-;;                        :language 'json
-;;                        :feature 'error
-;;                        :override t
-;;                        '((ERROR) @flymake-error)))))
-;; (add-hook 'json-ts-mode-hook #'my-json-ts-extra-highlights)
+(defun nagy-json-ts--flymake (report-fn &rest _args)
+  "Flymake backend reporting tree-sitter JSON syntax errors."
+  (let (diags)
+    (save-restriction
+      (widen)
+      (when-let* ((root (and treesit-primary-parser
+                              (treesit-parser-root-node treesit-primary-parser)))
+                  ((treesit-node-check root 'has-error)))
+        (dolist (cap (treesit-query-capture
+                      root "[(ERROR) @error (MISSING) @missing]"))
+          (let* ((node (cdr cap))
+                 (missing (treesit-node-check node 'missing)))
+            (when (or missing (treesit-node-check node 'has-error))
+              (let* ((region (nagy-json-ts--diagnostic-region
+                              (treesit-node-start node)
+                              (treesit-node-end node)))
+                     (text (string-trim
+                            (replace-regexp-in-string
+                             "[ \t\n\r]+" " " (treesit-node-text node t))))
+                     (msg (if missing
+                              (format "Missing %s" (treesit-node-type node))
+                            (format "Syntax error%s"
+                                    (if (string-empty-p text)
+                                        ""
+                                      (format ": %.40s" text))))))
+                (push (flymake-make-diagnostic
+                       (current-buffer) (car region) (cdr region)
+                       :error msg)
+                      diags)))))))
+    (funcall report-fn (nreverse diags))))
+
+(put 'nagy-json-ts--flymake 'flymake-always-safe t)
+
+(defun nagy-json-ts-setup ()
+  "Enable Flymake with the tree-sitter JSON backend."
+  (require 'flymake)
+  (add-hook 'flymake-diagnostic-functions #'nagy-json-ts--flymake nil t)
+  (flymake-mode 1))
+
+(add-hook 'json-ts-mode-hook #'nagy-json-ts-setup)
 
 ;; NIX-EMACS-PACKAGE: jq-mode
 (use-package jq-mode

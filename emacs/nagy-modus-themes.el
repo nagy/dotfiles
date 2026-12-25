@@ -209,7 +209,7 @@ so a hard error aborts EXWM start-up."
   (nagy--fix-paren-face)
   (add-to-list 'paren-face-modes 'js-mode)
   (add-to-list 'paren-face-modes 'typescript-mode)
-  (add-to-list 'paren-face-modes 'js-json-mode)
+  (add-to-list 'paren-face-modes 'json-ts-mode)
   (add-to-list 'paren-face-modes 'c-mode)
   (add-to-list 'paren-face-modes 'c++-mode)
   (add-to-list 'paren-face-modes 'nix-mode)
