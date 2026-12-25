@@ -2,7 +2,6 @@
 ;; Package-Requires: ((emacs "30.1") reformatter nagy-use-package)
 
 (require 'general)
-(require 'treesit)
 
 ;;;###autoload (autoload 'nixfmt-buffer "nagy-nix" nil t)
 ;;;###autoload (autoload 'nixfmt-region "nagy-nix" nil t)
@@ -37,7 +36,6 @@
   ("H-M-n" . nix-ts-mode))
 
 (add-to-list 'major-mode-remap-alist '(nix-mode . nix-ts-mode))
-(setopt treesit-font-lock-level '((nix-ts-mode . 4)))
 
 (define-auto-insert
   '("\\.nix\\'" . "Nix skeleton")

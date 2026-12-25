@@ -4,7 +4,13 @@
 (require 'general)
 (require 'treesit)
 
-;; * Tree-sitter diagnostics
+;; * Tree-sitter
+
+(setopt treesit-font-lock-level
+        '((nix-ts-mode . 4)
+          (go-ts-mode . 4)
+          (go-mod-ts-mode . 4)
+          (go-work-ts-mode . 4)))
 
 (defun nagy-treesit--diagnostic-region (beg end)
   "Return a non-empty region to highlight a tree-sitter syntax error.
