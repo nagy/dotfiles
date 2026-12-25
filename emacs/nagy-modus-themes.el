@@ -212,7 +212,7 @@ so a hard error aborts EXWM start-up."
   (add-to-list 'paren-face-modes 'json-ts-mode)
   (add-to-list 'paren-face-modes 'c-mode)
   (add-to-list 'paren-face-modes 'c++-mode)
-  (add-to-list 'paren-face-modes 'nix-mode)
+  (add-to-list 'paren-face-modes 'nix-ts-mode)
   (add-to-list 'paren-face-modes 'hy-mode)
   (add-to-list 'paren-face-modes 'nickel-mode)
   (add-to-list 'paren-face-modes 'python-mode)

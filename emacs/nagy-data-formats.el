@@ -4,12 +4,10 @@
 (require 'general)
 (require 'treesit)
 
-;; * JSON
+;; * Tree-sitter diagnostics
 
-(add-to-list 'major-mode-remap-alist '(js-json-mode . json-ts-mode))
-
-(defun nagy-json-ts--diagnostic-region (beg end)
-  "Return a non-empty region to highlight a JSON syntax error.
+(defun nagy-treesit--diagnostic-region (beg end)
+  "Return a non-empty region to highlight a tree-sitter syntax error.
 BEG and END delimit the error node; zero-width missing nodes are
 widened to an adjacent visible character."
   (if (< beg end)
@@ -23,8 +21,8 @@ widened to an adjacent visible character."
         (skip-chars-backward " \t\n")
         (cons (max (point-min) (1- (point))) (point))))))
 
-(defun nagy-json-ts--flymake (report-fn &rest _args)
-  "Flymake backend reporting tree-sitter JSON syntax errors."
+(defun nagy-treesit--flymake (report-fn &rest _args)
+  "Flymake backend reporting tree-sitter syntax errors."
   (let (diags)
     (save-restriction
       (widen)
@@ -36,7 +34,7 @@ widened to an adjacent visible character."
           (let* ((node (cdr cap))
                  (missing (treesit-node-check node 'missing)))
             (when (or missing (treesit-node-check node 'has-error))
-              (let* ((region (nagy-json-ts--diagnostic-region
+              (let* ((region (nagy-treesit--diagnostic-region
                               (treesit-node-start node)
                               (treesit-node-end node)))
                      (text (string-trim
@@ -54,15 +52,18 @@ widened to an adjacent visible character."
                       diags)))))))
     (funcall report-fn (nreverse diags))))
 
-(put 'nagy-json-ts--flymake 'flymake-always-safe t)
+(put 'nagy-treesit--flymake 'flymake-always-safe t)
 
-(defun nagy-json-ts-setup ()
-  "Enable Flymake with the tree-sitter JSON backend."
+(defun nagy-treesit-flymake-setup ()
+  "Enable Flymake with the tree-sitter diagnostics backend."
   (require 'flymake)
-  (add-hook 'flymake-diagnostic-functions #'nagy-json-ts--flymake nil t)
+  (add-hook 'flymake-diagnostic-functions #'nagy-treesit--flymake nil t)
   (flymake-mode 1))
 
-(add-hook 'json-ts-mode-hook #'nagy-json-ts-setup)
+;; * JSON
+
+(add-to-list 'major-mode-remap-alist '(js-json-mode . json-ts-mode))
+(add-hook 'json-ts-mode-hook #'nagy-treesit-flymake-setup)
 
 ;; NIX-EMACS-PACKAGE: jq-mode
 (use-package jq-mode
