@@ -68,8 +68,8 @@
                ".css" ".svelte"
                ".typ"
                ".pk" ; GNU Poke
-               ".tf")) ; Terraform / OpenTofu
-
+               ".tf" ; Terraform / OpenTofu
+               ".blood"))
           eol)
      (1 `(face nagy-intense-blue)))
     (,(rx (group

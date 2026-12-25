@@ -65,7 +65,7 @@
      (,(rx (group "." (or "rs" "js" "fs" "c" "cc" "cpp" "h" "zig" "go"
                           "ts" "py" "jq" "lisp" "asd" "scm" "hy" "lua"
                           "fnl" "wat" "c3" "css" "svelte" "typ" "pk"
-                          "tf"))
+                          "tf" "blood"))
            eos)
       nagy-intense-blue 1)
      ;; Code, Emacs Lisp

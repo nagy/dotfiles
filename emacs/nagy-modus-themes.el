@@ -228,6 +228,7 @@ so a hard error aborts EXWM start-up."
   (add-to-list 'paren-face-modes 'go-dot-mod-mode)
   (add-to-list 'paren-face-modes 'lua-mode)
   (add-to-list 'paren-face-modes 'fennel-mode)
+  (add-to-list 'paren-face-modes 'blood-ts-mode)
   ;; (add-hook 'modus-themes-after-load-theme-hook #'nagy--fix-paren-face 100) ;; needs to be at the end
   :hook
   (modus-themes-after-load-theme . nagy--fix-paren-face))
