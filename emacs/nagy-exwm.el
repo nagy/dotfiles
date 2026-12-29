@@ -30,6 +30,24 @@
 
 (keymap-global-set "s-<f5>" #'my-screenshot)
 
+;; NIX-EMACS-PACKAGE: nix-mode
+(require 'nix)
+
+(defun my-screenshot-store ()
+  (interactive)
+  (let* ((dir (make-temp-file "screenshot-" t))
+         (png (expand-file-name "screenshot.png" dir)))
+    (unwind-protect
+        (progn
+          (unless (zerop (call-process "maim" nil nil nil "--select" png))
+            (user-error "Screenshot cancelled"))
+          (let ((store (nix--process-string "store" "add-file" png)))
+            (kill-new store)
+            (message "Copied: %s" store)))
+      (delete-directory dir t))))
+
+(keymap-global-set "S-s-<f5>" #'my-screenshot-store)
+
 (defun nagy-mute-microphone ()
   (interactive)
   (dollar-string "pactl" "set-source-mute" "@DEFAULT_SOURCE@" "toggle"))
@@ -204,7 +222,8 @@ aka xcompose is not properly initialized in the first frame."
                         "s-<return>" ;; eshell
                         "s-<escape>" ;; exwm-reset
                         "s-<f1>"
-                        "s-<f5>" ;; screenshot
+                        "s-<f5>" ;; my-screenshot
+                        "S-s-<f5>" ;; my-screenshot-store
                         "s-<f12>"
                         "s-="
                         "s-<home>"
