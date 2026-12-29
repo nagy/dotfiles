@@ -21,16 +21,6 @@
 ;;                                     (buffer-file-name))))
 ;;     (find-file it)))
 
-(defvar redshift-location "12.34:56.78")
-(defun redshift ()
-  (interactive)
-  (if-let* ((it (get-process "redshift")))
-      (interrupt-process it)
-    (if (executable-find "redshift")
-        (start-process "redshift" nil "redshift" "-l" redshift-location)
-      (user-error "redshift not installed"))))
-(keymap-global-set "H-<f4>" #'redshift)
-
 (declare-function brightness-down "nagy-exwm")
 (defun system-suspend ()
   (interactive)
