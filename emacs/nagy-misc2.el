@@ -45,15 +45,6 @@
 ;; (evil-collection-pdf-setup)
 ;; (evil-set-initial-state 'pdf-view-mode 'normal)
 
-(defun take-screenshot ()
-  (interactive)
-  (let* ((default-directory temporary-file-directory)
-         (filename (string-trim-right
-                    (shell-command-to-string "scrot --select --exec 'echo $f'"))))
-    (if (called-interactively-p 'interactive)
-        (find-file filename)
-      (expand-file-name filename))))
-
 ;; (use-package jit-lock
 ;;   ;; https://old.reddit.com/r/emacs/comments/14c4l8j/way_to_make_emacs_feel_smoother/joku4bh/
 ;;   :custom
