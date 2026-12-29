@@ -108,9 +108,9 @@
                    ?┃ ?⍜ ?⋋ ?⋌ ?⏚ ?⎎ ?▱ ?◺ ?◸ ?▰ ?◿ ?◹
                    ?☈ ?↯ ?⇊ ?⇉ ?⇇ ?⇈ ?‼ ?↜ ?↝ ?⋱ ?⚆ ?∵ ?⏢ ?▫ ?⍼
                    ?⚀ ?⚁ ?⚂ ?⚃ ?⚄ ?⚅ ?⎵ ?⋔ ?⎍ ?⌂ ?δ))
-  (set-fontset-font t it (font-spec :family "Iosevka Comfy")))
-(dolist (it '(?▮ ?⧻))
-  (set-fontset-font t it (font-spec :family "IosevkaTerm Nerd Font"))))
+    (set-fontset-font t it (font-spec :family "Iosevka Comfy")))
+  (dolist (it '(?▮ ?⧻))
+    (set-fontset-font t it (font-spec :family "IosevkaTerm Nerd Font"))))
 
 (defvar brightness--value 0)
 
