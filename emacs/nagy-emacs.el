@@ -136,6 +136,9 @@ windows when moving the mouse."
 
 (use-package emacs
   :preface
+  (defun nagy-protect-scratch-buffer ()
+    "Refuse to kill the *scratch* buffer."
+    (not (eq (current-buffer) (get-buffer "*scratch*"))))
   (defun nagy-emacs-window-scroll-bars (&optional _win)
     (dolist (w (window-list))
       (if (string-equal "All" (format-mode-line "%p" nil w))
@@ -161,6 +164,7 @@ windows when moving the mouse."
   ;; this removes the yes/no question on a process killing
   (setq kill-buffer-query-functions
         (delq 'process-kill-buffer-query-function kill-buffer-query-functions))
+  (add-hook 'kill-buffer-query-functions #'nagy-protect-scratch-buffer)
   ;; the #'enable-command function does not work. it causes a `~/.emacs` file to be created.
   (add-to-list 'display-buffer-alist '("^\\*Help" display-buffer-same-window))
   (add-to-list 'display-buffer-alist '("^\\*info" display-buffer-same-window))
