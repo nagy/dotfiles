@@ -1,5 +1,8 @@
 ;;; nagy.el --- -*- lexical-binding: t; -*-
 
+;; Load first: nagy-evil sets `evil-want-keybinding' before Evil is loaded.
+(require 'nagy-evil nil (not init-file-debug))
+
 (require 'nagy-ai nil (not init-file-debug))
 (require 'nagy-blood nil (not init-file-debug))
 (require 'nagy-common-lisp nil (not init-file-debug))
@@ -11,7 +14,6 @@
 (require 'nagy-edit nil (not init-file-debug))
 (require 'nagy-documents nil (not init-file-debug))
 (require 'nagy-emacs nil (not init-file-debug))
-(require 'nagy-evil nil (not init-file-debug))
 (require 'nagy-files nil (not init-file-debug))
 ;; (require 'nagy-ewm nil (not init-file-debug))
 (require 'nagy-exwm nil (not init-file-debug))
