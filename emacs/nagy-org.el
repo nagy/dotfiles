@@ -469,29 +469,5 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   :config
   (global-page-break-lines-mode 1))
 
-;; ;; https://github.com/alberti42/pretty-tables.el
-;; ;; One Nix package holds `pretty-tables', `pretty-tables-for-org' and
-;; ;; `pretty-tables-for-markdown'.
-;; ;; NIX-EMACS-PACKAGE: pretty-tables
-;; (use-package pretty-tables
-;;   :defer t
-;;   :custom
-;;   ;; Maximum table width.  Nil means `fill-column'.
-;;   (pretty-tables-width nil)
-;;   (pretty-tables-min-column-width 8)
-;;   (pretty-tables-stripe-rows t))
-
-;; (use-package pretty-tables-for-org
-;;   :defer t
-;;   :commands (pretty-tables-for-org-mode)
-;;   :hook
-;;   (org-mode . pretty-tables-for-org-mode))
-
-;; (use-package pretty-tables-for-markdown
-;;   :defer t
-;;   :commands (pretty-tables-for-markdown-mode)
-;;   :hook
-;;   (markdown-ts-mode . pretty-tables-for-markdown-mode))
-
 (provide 'nagy-org)
 ;;; nagy-org.el ends here
