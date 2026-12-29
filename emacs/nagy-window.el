@@ -4,8 +4,20 @@
 (require 'general)
 
 (use-package tab-bar
+  :preface
+  (defun nagy-tab-bar--no-wrap-advice (orig &optional arg)
+    "Stop tab switching at the first and last tab."
+    (let* ((tabs (funcall tab-bar-tabs-function))
+           (count (length tabs))
+           (index (or (tab-bar--current-tab-index tabs) 0))
+           (step (if (integerp arg) arg 1))
+           (target (max 0 (min (1- count) (+ index step)))))
+      (unless (= target index)
+        (funcall orig (- target index)))))
   :config
   (tab-bar-mode)
+  (advice-add #'tab-bar-switch-to-next-tab :around
+              #'nagy-tab-bar--no-wrap-advice)
   :custom
   (tab-bar-show 1)
   (tab-bar-auto-width t)
