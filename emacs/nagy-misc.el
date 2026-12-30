@@ -191,12 +191,28 @@ Returns the total execution time as a floating-point number."
 ;; )
 
 ;; NIX-EMACS-PACKAGE: list-mode
+(defvar list-time-default-format)
+(defvar ts-default-format)
+
+(defun nagy-list--format-time-around (orig format time &optional zone)
+  "Use `nagy-styled-time' for the dates of `list-mode'."
+  (cond
+   ((equal format list-time-default-format)
+    (nagy-styled-time time zone))
+   ((equal format "%Y-%m-%d %H:%M:%S")
+    (nagy-styled-time time zone t))
+   ((equal format ts-default-format)
+    (nagy-styled-time time zone t))
+   (t (funcall orig format time zone))))
+
 (use-package list-mode
   :defer t
   :init
   (nagy-same-window "^\\*list-demo\\*$")
   (nagy-same-window "^\\*list-demo-showcase\\*$")
   (nagy-same-window "^\\*list-detail ")
+  :config
+  (advice-add 'list-format-time :around #'nagy-list--format-time-around)
   :general
   (:states 'normal :keymaps 'list-mode-map
            "ö" #'list-mode-prompt-focus)
