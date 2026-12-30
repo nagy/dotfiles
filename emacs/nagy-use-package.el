@@ -9,7 +9,7 @@
 ;; Version: 0.0.1
 ;; Keywords:
 ;; Homepage: https://github.com/nagy/nagy-use-package
-;; Package-Requires: ((emacs "30.1") dash diminish)
+;; Package-Requires: ((emacs "30.1") dash diminish ts)
 ;;
 ;; This file is NOT part of GNU Emacs.
 ;;
@@ -19,7 +19,9 @@
 ;;
 ;;; Code:
 
+(require 'cl-lib)
 (require 'dash)
+(require 'ts)
 
 ;;; display-buffer-alist helpers
 ;;;###autoload
@@ -42,6 +44,25 @@ with `switch-to-buffer'."
 with `ignore'."
   (cl-letf (((symbol-function 'split-window-sensibly) #'ignore))
     (apply orig-fun args)))
+
+;;;###autoload
+(defun nagy-styled-time (time &optional zone seconds)
+  "Return TIME as a styled short timestamp.
+TIME is a time value accepted by `format-time-string' or a `ts'
+struct.  ZONE passes to `format-time-string'.  Non-nil SECONDS
+includes the seconds in the stamp and in the help text."
+  (let* ((hour-format (if seconds "%H%M%S" "%H%M"))
+         (full-format (if seconds "%Y-%m-%d %H:%M:%S" "%Y-%m-%d %H:%M"))
+         (format (lambda (fmt)
+                   (cl-etypecase time
+                     (ts (ts-format fmt time))
+                     (t (format-time-string fmt time zone)))))
+         (parts (list (funcall format "%y%m%d")
+                      (funcall format hour-format))))
+    (propertize
+     (concat (propertize (nth 0 parts) 'face '(:foreground "#00a3a0"))
+             (propertize (nth 1 parts) 'face '(italic org-agenda-date)))
+     'help-echo (funcall format full-format))))
 
 ;;;###autoload
 (pcase-defmacro suffix (suffix)
