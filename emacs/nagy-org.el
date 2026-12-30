@@ -10,6 +10,7 @@
 (declare-function org-element-parse-buffer "org-element")
 (declare-function org-element-property "org-element-ast")
 (declare-function org-element-type "org-element-ast")
+(declare-function markdown-ts--adaptive-fill "markdown-ts-mode")
 
 (set-face-attribute 'variable-pitch nil
                     :family "IBM Plex Sans"
@@ -31,6 +32,15 @@
                     org-table-header
                     org-formula)))
     (face-remap-add-relative face 'fixed-pitch)))
+
+(defun nagy-markdown-ts--adaptive-fill ()
+  "Return Markdown fill prefix with `fixed-pitch' face."
+  (when-let* ((prefix (markdown-ts--adaptive-fill)))
+    (propertize prefix 'face 'fixed-pitch)))
+
+(defun nagy-markdown-ts--adaptive-fill-setup ()
+  "Use fixed-pitch Markdown fill prefixes."
+  (setq-local adaptive-fill-function #'nagy-markdown-ts--adaptive-fill))
 
 (defvar-local nagy-org--keyword-align-width-cache nil)
 (defvar-local nagy-org--keyword-align-target '(0))
@@ -298,8 +308,16 @@ When CHECK-TICK is non-nil, also recompute when buffer text changed."
   (markdown-ts-hide-markup t)
   :hook
   (markdown-ts-mode . nagy-prose-font-setup)
+  (markdown-ts-mode . nagy-markdown-ts--adaptive-fill-setup)
   :bind
-  ("H-M-m" . markdown-ts-mode))
+  ("H-M-m" . markdown-ts-mode)
+  :config
+  ;; Keep list markers, indentation, and wrap prefixes fixed-pitch so wrapped
+  ;; lines align in variable-pitch prose.
+  (font-lock-add-keywords
+   'markdown-ts-mode
+   '(("^\\(?:[ \t]*\\(?:[-+*]\\|[0-9]+[.)]\\)[ \t]+\\|[ \t]+\\)"
+      0 'fixed-pitch prepend))))
 
 ;; does not work well with variable pitch mode
 ;; ;; NIX-EMACS-PACKAGE: mdview
