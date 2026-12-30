@@ -1,7 +1,31 @@
 ;;; nagy-tired.el --- Tired config -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") general nagy-use-package)
+;; Package-Requires: ((emacs "30.1") ts general nagy-use-package)
 
+(require 'cl-lib)
 (require 'general)
+(require 'ts)
+
+(defvar tired--short-date-format)
+
+(defun nagy-tired--styled-time (time &optional zone)
+  "Return TIME as a styled short timestamp for the Tired Modified column.
+TIME is a time value accepted by `format-time-string' or a `ts' struct."
+  (let* ((format (lambda (fmt)
+                   (cl-etypecase time
+                     (ts (ts-format fmt time))
+                     (t (format-time-string fmt time zone)))))
+         (parts (list (funcall format "%y%m%d")
+                      (funcall format "%H%M"))))
+    (propertize
+     (concat (propertize (nth 0 parts) 'face '(:foreground "#00a3a0"))
+             (propertize (nth 1 parts) 'face '(italic org-agenda-date)))
+     'help-echo (funcall format "%Y-%m-%d %H:%M"))))
+
+(defun nagy-tired--format-time-around (orig format time &optional zone)
+  "Use `nagy-tired--styled-time' for the Tired Modified column."
+  (if (equal format tired--short-date-format)
+      (nagy-tired--styled-time time zone)
+    (funcall orig format time zone)))
 
 ;; NIX-EMACS-PACKAGE: tired
 (use-package tired
@@ -10,7 +34,10 @@
   (nagy-same-window "^Tired: ")
   (nagy-same-window "^\\*Tired Export ")
   (tired-find-file-mode 1)
+  :config
+  (advice-add 'tired--format-time :around #'nagy-tired--format-time-around)
   :custom
+  (tired-short-date t)
   (tired-expand-all-if-fits nil)
   (tired-directory-size nil) ;; still causes lags
   (tired-directory-size-walk nil) ;; still causes lags
