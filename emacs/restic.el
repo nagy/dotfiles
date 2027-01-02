@@ -1,17 +1,41 @@
-;;; restic.el --- Description -*- lexical-binding: t; -*-
-;; Package-Requires: ((emacs "30.1") dash-shell)
+;;; restic.el --- Browse restic snapshots -*- lexical-binding: t; -*-
+;; Package-Requires: ((emacs "31.1") dash dash-shell map-extras nagy-list)
 
-;; NIX-EMACS-PACKAGE: nagy-emacs
-(require 'nagy-emacs)
+;;; Commentary:
+
+;; Browse restic snapshots from JSON files or repository backends.
+
+;;; Code:
+
+(require 'cl-lib)
+
+;; NIX-EMACS-PACKAGE: dash
+(require 'dash)
+
+;; NIX-EMACS-PACKAGE: dash-shell
+(require 'dash-shell)
+
+(require 'seq)
 
 ;; NIX-EMACS-PACKAGE: map-extras
 (require 'map-extras)
 
 (defvar restic-program "restic")
 
-(cl-defstruct restic repo mountpoint cache)
+(cl-defstruct restic repo cache loaded)
 (cl-defstruct restic-snapshot id tree time paths)
 (map-extras-define-for-struct restic-snapshot (id tree time paths))
+
+(defun restic--snapshot-from-json (data)
+  "Return a restic snapshot from JSON DATA."
+  (make-restic-snapshot :id (map-elt data "id")
+                        :tree (map-elt data "tree")
+                        :time (map-elt data "time")
+                        :paths (map-elt data "paths")))
+
+(defun restic--parse-snapshots (data)
+  "Return DATA as a list of restic snapshots."
+  (seq-map #'restic--snapshot-from-json data))
 
 (defun restic--as-data (restic)
   (--> (dollar-json restic-program
@@ -19,20 +43,37 @@
                     "--no-lock"
                     "snapshots"
                     "--json")
+       (restic--parse-snapshots it)
        (restic--sort-cache it)))
 
+(defun restic--snapshot-time (snapshot)
+  "Return SNAPSHOT's timestamp as a time value, or nil."
+  (when-let* ((time (restic-snapshot-time snapshot)))
+    (ignore-errors (date-to-time time))))
+
 (defun restic--sort-cache (cache)
-  (--sort (if (string= (gethash "time" it) (gethash "time" other))
-              (string> (gethash "id" it) (gethash "id" other))
-            (string> (gethash "time" it) (gethash "time" other)))
-          cache))
+  "Return CACHE sorted newest first, then by descending id."
+  (sort cache
+        :lessp (lambda (a b)
+                 (let ((time-a (restic--snapshot-time a))
+                       (time-b (restic--snapshot-time b)))
+                   (cond
+                    ((and time-a time-b)
+                     (if (time-equal-p time-a time-b)
+                         (string> (or (restic-snapshot-id a) "")
+                                  (or (restic-snapshot-id b) ""))
+                       (time-less-p time-b time-a)))
+                    (time-a t)
+                    (time-b nil)
+                    (t (string> (or (restic-snapshot-id a) "")
+                                (or (restic-snapshot-id b) ""))))))))
 
-;; * map.el Integration
-
-;; (add-to-list 'file-name-handler-alist '("\\`/restic/?" . map-file-name-handler))
-;; (add-to-list 'map--fileprefix-alist
-;;              `("/restic/" . ,(make-map-transformer-via-extension 'restic--known ".restic.json"))
-;;              )
+(defun restic--ensure-cache (restic)
+  "Load and return the snapshot cache of RESTIC."
+  (unless (restic-loaded restic)
+    (setf (restic-cache restic) (restic--as-data restic)
+          (restic-loaded restic) t))
+  (restic-cache restic))
 
 ;; * GUI
 
@@ -53,36 +94,42 @@
 
 (defun nagy-restic-list-view ()
   (setq-local nagy-list--columns restic--nagy-list--columns)
-  (setq-local nagy-list--data (make-restic :cache (restic--sort-cache (json-parse-buffer))))
+  (setq-local nagy-list--data
+              (make-restic :cache (restic--sort-cache
+                                   (restic--parse-snapshots (json-parse-buffer)))
+                           :loaded t))
   (setq-local tabulated-list-sort-key '("Time" . t))
   (nagy-list-mode))
 (add-to-list 'auto-mode-alist '("\\.restic\\.json\\'" . nagy-restic-list-view))
 
 (defun completing-read-restic ()
-  "Selects a restic backend."
+  "Select and return a restic backend variable as a symbol."
   (interactive)
-  (let* ((collection (lambda (string pred action)
-                       (if (eq action 'metadata)
-                           '(metadata (category . variable))
-                         (complete-with-action action obarray string pred))))
-         (predicate (lambda (sym)
+  (let* ((predicate (lambda (sym)
                       (and (boundp sym)
-                           (restic-p (symbol-value sym))))))
-    (completing-read "Restic: " collection predicate t)))
+                           (restic-p (symbol-value sym)))))
+         (name (completing-read
+                "Restic: "
+                (completion-table-with-metadata
+                 obarray '((category . variable)))
+                predicate t))
+         (symbol (intern-soft name obarray)))
+    (if (and symbol (funcall predicate symbol))
+        symbol
+      (user-error "Not a restic backend: %s" name))))
 
 (defun restic-view-variable (restic)
   (interactive (list (completing-read-restic)))
   (switch-to-buffer (generate-new-buffer "*new-restic*"))
   (setq-local nagy-list--columns restic--nagy-list--columns)
-  (setq-local nagy-list--data (symbol-value (intern restic)))
+  (setq-local nagy-list--data (symbol-value restic))
   (setq-local tabulated-list-sort-key '("Time" . t))
   (nagy-list-mode))
 
 (defun make-restic-backend-for-path (path)
   (let ((it (make-restic :repo path)))
-    (setf (restic-cache it) (restic--as-data it))
+    (restic--ensure-cache it)
     it))
-;; (memoize #'make-restic-backend-for-path)
 
 (declare-function dired-get-marked-files "dired")
 (defun dired-restic-view-backend ()
@@ -97,21 +144,14 @@
 (cl-defmethod seqp ((_object restic))
   t)
 (cl-defmethod seq-length ((sequence restic))
-  (if (not (restic-cache sequence))
-      (setf (restic-cache sequence) (restic--as-data sequence)))
-  (length (restic-cache sequence)))
+  (length (restic--ensure-cache sequence)))
 (cl-defmethod seq-elt ((sequence restic) n)
-  (if (not (restic-cache sequence))
-      (setf (restic-cache sequence) (restic--as-data sequence)))
-  (when-let* ((it (elt (restic-cache sequence) n)))
-    (make-restic-snapshot :id (map-elt it "id")
-                          :tree (map-elt it "tree")
-                          :time (map-elt it "time")
-                          :paths (map-elt it "paths"))))
+  (elt (restic--ensure-cache sequence) n))
 
 (cl-defmethod seq-do (function (sequence restic))
   (dotimes (i (seq-length sequence))
-    (funcall function (seq-elt sequence i))))
+    (funcall function (seq-elt sequence i)))
+  sequence)
 
 (provide 'restic)
 ;;; restic.el ends here
